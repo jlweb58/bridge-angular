@@ -7,7 +7,7 @@
 
       <div class="cell north">
         <div class="seat">
-          <span class="seat-label">NORTH</span>
+          <span class="seat-label">{{ 'players.NORTH' | transloco | uppercase }}</span>
           <span class="points-label">{{ handValueLabel('NORTH') }}</span>
         </div>
         <div class="hand">
@@ -22,7 +22,7 @@
 
       <div class="cell west">
         <div class="seat">
-          <span class="seat-label">WEST</span>
+          <span class="seat-label">{{ 'players.WEST' | transloco | uppercase }}</span>
           <span class="points-label">{{ handValueLabel('WEST') }}</span>
         </div>
         <div class="hand">
@@ -36,9 +36,9 @@
       <div class="cell center">
         <div class="muted small">
           @if (deal().dealer) {
-            Dealer: {{ deal().dealer }}
+            {{ 'dealDisplay.dealer' | transloco: { dealer: ('players.' + deal().dealer | transloco) } }}
           } @else {
-            Dealer: (not provided)
+            {{ 'dealDisplay.dealerUnknown' | transloco }}
           }
           <br />
         </div>
@@ -46,7 +46,7 @@
 
       <div class="cell east">
         <div class="seat">
-          <span class="seat-label">EAST</span>
+          <span class="seat-label">{{ 'players.EAST' | transloco | uppercase }}</span>
           <span class="points-label">{{ handValueLabel('EAST') }}</span>
         </div>
         <div class="hand">
@@ -61,7 +61,7 @@
 
       <div class="cell south">
         <div class="seat">
-          <span class="seat-label">SOUTH</span>
+          <span class="seat-label">{{ 'players.SOUTH' | transloco | uppercase }}</span>
           <span class="points-label">{{ handValueLabel('SOUTH') }}</span>
         </div>
         <div class="hand">
@@ -78,7 +78,7 @@
     <div class="table table-ns-only">
       <div class="cell north">
         <div class="seat">
-          <span class="seat-label">NORTH</span>
+          <span class="seat-label">{{ 'players.NORTH' | transloco | uppercase }}</span>
           <span class="points-label">{{ handValueLabel('NORTH') }}</span>
         </div>
         <div class="hand">
@@ -91,7 +91,7 @@
 
       <div class="cell south">
         <div class="seat">
-          <span class="seat-label">SOUTH</span>
+          <span class="seat-label">{{ 'players.SOUTH' | transloco | uppercase }}</span>
           <span class="points-label">{{ handValueLabel('SOUTH') }}</span>
         </div>        <div class="hand">
           <div class="hand-line spade"><span class="suit">♠</span><span class="ranks">{{ southHand().S }}</span></div>

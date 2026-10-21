@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, input, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 import {
   type BackendSuit,
@@ -16,7 +17,7 @@ import {
 @Component({
   selector: 'app-advanced-query-builder',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslocoPipe],
   templateUrl: './advanced-query-builder.html',
   styleUrl: './advanced-query-builder.scss',
 })
@@ -36,6 +37,7 @@ export class AdvancedQueryBuilderComponent {
     return node.kind === 'rule';
   }
 
+  /** Translation key of the suit's label. */
   protected suitOptionLabel(value: BackendSuit): string {
     return this.suitOptions().find((option) => option.value === value)?.label ?? value;
   }

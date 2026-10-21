@@ -1,5 +1,7 @@
 import { CommonModule } from '@angular/common';
-import { Component, input } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { I18nService } from '../../core/i18n/i18n.service';
 
 import { ranksForSuit, type CardCode, SUIT_CHARS, type SuitChar } from '../../core/models/cards';
 import type { ContractDenomination, GeneratedHandPair } from '../models/hand-generation-api.models';
@@ -7,12 +9,14 @@ import type { ContractDenomination, GeneratedHandPair } from '../models/hand-gen
 @Component({
   selector: 'app-generated-hands-view',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, TranslocoPipe],
   templateUrl: './generated-hands-view.html',
   styleUrl: './generated-hands-view.scss',
 })
 export class GeneratedHandsViewComponent {
   readonly hands = input<GeneratedHandPair[]>([]);
+
+  private readonly i18n = inject(I18nService);
 
   protected readonly suitChars = SUIT_CHARS;
 
@@ -43,7 +47,7 @@ export class GeneratedHandsViewComponent {
       case 'HEARTS': return '♥';
       case 'DIAMONDS': return '♦';
       case 'CLUBS': return '♣';
-      case 'NOTRUMP': return 'NT';
+      case 'NOTRUMP': return this.i18n.t('denominationsShort.NOTRUMP');
     }
   }
 

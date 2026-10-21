@@ -1,6 +1,7 @@
 import { GeneratedHandPair, Vulnerability } from '../../hand-generation/models/hand-generation-api.models';
 import { CardCode, DECK, ranksForSuit, SUIT_CHARS } from './cards';
 import { Player, PLAYER_PBN_CHAR} from './players';
+import { TranslatableError } from '../i18n/translatable-error';
 
 const vulnerabilityMap: Record<Vulnerability, string> = {
   NONE: 'None',
@@ -53,7 +54,7 @@ function completeHands(hands: Partial<Record<Player, CardCode[]>>): Record<Playe
   const uniqueKnownCards = new Set(knownCards);
 
   if (uniqueKnownCards.size !== knownCards.length) {
-    throw new Error('Cannot export PBN because the generated hand contains duplicate cards.');
+    throw new TranslatableError('pbnExport.errors.duplicateCards');
   }
 
   const remainingCards = shuffleDeck(DECK.filter((card) => !uniqueKnownCards.has(card)));
@@ -64,14 +65,14 @@ function completeHands(hands: Partial<Record<Player, CardCode[]>>): Record<Playe
     const playerCards = completedHands[player];
 
     if (playerCards.length > 13) {
-      throw new Error(`Cannot export PBN because ${player} has more than 13 cards.`);
+      throw new TranslatableError('pbnExport.errors.tooManyCards', { player });
     }
 
     while (playerCards.length < 13) {
       const nextCard = remainingCards[remainingCardIndex];
 
       if (!nextCard) {
-        throw new Error('Cannot export PBN because there are not enough remaining cards to complete the deal.');
+        throw new TranslatableError('pbnExport.errors.notEnoughCards');
       }
 
       playerCards.push(nextCard);
@@ -83,7 +84,7 @@ function completeHands(hands: Partial<Record<Player, CardCode[]>>): Record<Playe
   const totalUniqueCards = new Set(totalCards);
 
   if (totalCards.length !== 52 || totalUniqueCards.size !== 52) {
-    throw new Error('Cannot export PBN because the completed deal does not contain 52 unique cards.');
+    throw new TranslatableError('pbnExport.errors.incompleteDeal');
   }
 
   return completedHands;

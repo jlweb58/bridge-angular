@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { HandGeneration } from './hand-generation';
+import { provideTranslocoForTests } from '../../core/i18n/transloco-testing';
 
 describe('HandGeneration', () => {
   let component: HandGeneration;
@@ -8,7 +9,8 @@ describe('HandGeneration', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [HandGeneration]
+      imports: [HandGeneration],
+      providers: [provideTranslocoForTests()],
     })
     .compileComponents();
 

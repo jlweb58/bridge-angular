@@ -2,30 +2,30 @@
   <div class="player-card-header">
     <h2>{{ title() }}</h2>
 
-    <div class="mode-tabs" role="tablist" [attr.aria-label]="title() + ' constraint mode'">
+    <div class="mode-tabs" role="tablist" [attr.aria-label]="'handParameters.modeLabel' | transloco: { title: title() }">
       <button
         type="button"
         class="mode-tab"
         [class.active]="mode() === 'basic'"
         (click)="modeChange.emit('basic')"
       >
-        Basic
+        {{ 'handParameters.basic' | transloco }}
       </button>
       <button
         type="button"
         class="mode-tab"
         [class.active]="mode() === 'advanced'"
         (click)="modeChange.emit('advanced')"
-        matTooltip="Advanced mode allows you to specify complex suit-length constraints (experts only)"
+        [matTooltip]="'handParameters.advancedTooltip' | transloco"
       >
-        Advanced
+        {{ 'handParameters.advanced' | transloco }}
       </button>
     </div>
   </div>
 
   <div class="grid grid-2 compact">
     <label class="field">
-      <span>Min HCP</span>
+      <span>{{ 'handParameters.minHcp' | transloco }}</span>
       <input
         type="number"
         min="0"
@@ -35,7 +35,7 @@
       />
     </label>
     <label class="field">
-      <span>Max HCP</span>
+      <span>{{ 'handParameters.maxHcp' | transloco }}</span>
       <input
         type="number"
         min="0"
@@ -54,7 +54,7 @@
             {{ suitSymbol(suit) }}
           </div>
           <label class="field inline">
-            <span>Min</span>
+            <span>{{ 'common.min' | transloco }}</span>
             <input
               type="number"
               min="0"
@@ -64,7 +64,7 @@
             />
           </label>
           <label class="field inline">
-            <span>Max</span>
+            <span>{{ 'common.max' | transloco }}</span>
             <input
               type="number"
               min="0"
@@ -90,14 +90,14 @@
     />
   }
 
-  <section class="suit-quality-section" matTooltip="If you have specifed any suits with a minimum length of 5, you can specify the minimum suit quality needed.">
+  <section class="suit-quality-section" [matTooltip]="'handParameters.suitQualityTooltip' | transloco">
     <button
       type="button"
       class="suit-quality-toggle"
       (click)="toggleSuitQualityExpanded()"
       [attr.aria-expanded]="suitQualityExpanded()"
     >
-      <span>Suit quality</span>
+      <span>{{ 'handParameters.suitQuality' | transloco }}</span>
       <span class="suit-quality-toggle-icon" aria-hidden="true">
         {{ suitQualityExpanded() ? '−' : '+' }}
       </span>
@@ -106,7 +106,7 @@
     @if (suitQualityExpanded()) {
       <div class="suit-quality-content">
         <p>
-          Optional. Select up to 3 rank tiles for suits configured with a minimum length of 5 cards.
+          {{ 'handParameters.suitQualityHint' | transloco }}
         </p>
 
         @if (hasSuitQualityAvailableSuits()) {
@@ -118,7 +118,7 @@
                     {{ suit.symbol }}
                   </div>
 
-                  <div class="rank-tiles" [attr.aria-label]="suit.label + ' suit quality'">
+                  <div class="rank-tiles" [attr.aria-label]="'handParameters.suitQualityFor' | transloco: { suit: (suit.label | transloco) }">
                     @for (rank of suitQualityRankOptions(); track rank.value) {
                       <button
                         type="button"
@@ -137,7 +137,7 @@
           </div>
         } @else {
           <p class="suit-quality-empty">
-            Set a suit minimum to 5 or more cards to add suit-quality requirements.
+            {{ 'handParameters.suitQualityEmpty' | transloco }}
           </p>
         }
       </div>

@@ -1,14 +1,14 @@
-<h2 mat-dialog-title>Pick North / South cards</h2>
+<h2 mat-dialog-title>{{ 'handPicker.title' | transloco }}</h2>
 
 <mat-dialog-content>
   <div class="picker-header">
     <mat-button-toggle-group [value]="activeSeat()" (change)="activeSeat.set($event.value)">
-      <mat-button-toggle value="NORTH" [disabled]="northByConstraints()">North ({{ northCount() }}/13)</mat-button-toggle>
-      <mat-button-toggle value="SOUTH">South ({{ southCount() }}/13)</mat-button-toggle>
+      <mat-button-toggle value="NORTH" [disabled]="northByConstraints()">{{ 'players.NORTH' | transloco }} ({{ northCount() }}/13)</mat-button-toggle>
+      <mat-button-toggle value="SOUTH">{{ 'players.SOUTH' | transloco }} ({{ southCount() }}/13)</mat-button-toggle>
     </mat-button-toggle-group>
 
     <mat-checkbox [checked]="northByConstraints()" (change)="setNorthByConstraints($event.checked)">
-      Describe North with constraints instead
+      {{ 'handPicker.northByConstraints' | transloco }}
     </mat-checkbox>
 
     <div class="picker-help">{{ helpText() }}</div>
@@ -17,11 +17,11 @@
   <div class="selected-summary">
     <mat-card class="seat-card">
       <mat-card-header>
-        <mat-card-title>North</mat-card-title>
+        <mat-card-title>{{ 'players.NORTH' | transloco }}</mat-card-title>
       </mat-card-header>
       <mat-card-content>
         <div class="seat-actions">
-          <button mat-button type="button" (click)="clearSeat('NORTH')">Clear North</button>
+          <button mat-button type="button" (click)="clearSeat('NORTH')">{{ 'handPicker.clear' | transloco: { seat: ('players.NORTH' | transloco) } }}</button>
         </div>
         <div class="seat-cards">
           @for (suit of suits; track suit) {
@@ -36,11 +36,11 @@
 
     <mat-card class="seat-card">
       <mat-card-header>
-        <mat-card-title>South</mat-card-title>
+        <mat-card-title>{{ 'players.SOUTH' | transloco }}</mat-card-title>
       </mat-card-header>
       <mat-card-content>
         <div class="seat-actions">
-          <button mat-button type="button" (click)="clearSeat('SOUTH')">Clear South</button>
+          <button mat-button type="button" (click)="clearSeat('SOUTH')">{{ 'handPicker.clear' | transloco: { seat: ('players.SOUTH' | transloco) } }}</button>
         </div>
         <div class="seat-cards">
           @for (suit of suits; track suit) {
@@ -81,8 +81,8 @@
 </mat-dialog-content>
 
 <mat-dialog-actions align="end">
-  <button mat-button mat-dialog-close type="button">Cancel</button>
+  <button mat-button mat-dialog-close type="button">{{ 'common.cancel' | transloco }}</button>
   <button mat-raised-button color="primary" type="button" [disabled]="!isValid()" (click)="continue()">
-    Continue
+    {{ 'common.continue' | transloco }}
   </button>
 </mat-dialog-actions>

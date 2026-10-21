@@ -8,10 +8,4 @@ export const PLAYER_PBN_CHAR: Record<Player, 'N' | 'E' | 'S' | 'W'> = {
   WEST: 'W',
 } as const;
 
-/** Handy for dropdown labels if you ever want short names */
-export const PLAYER_LABEL: Record<Player, string> = {
-  NORTH: 'North',
-  EAST: 'East',
-  SOUTH: 'South',
-  WEST: 'West',
-} as const;
+// Display names are translated via the `players.<PLAYER>` keys in public/i18n/*.json.

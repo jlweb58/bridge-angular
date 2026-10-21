@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatTooltip } from '@angular/material/tooltip';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { finalize } from 'rxjs';
 
 import { type SuitChar } from '../../core/models/cards';
@@ -48,6 +49,8 @@ import { PlayerHandParametersComponent } from './player-hand-parameters/player-h
 import { Player } from '../../core/models/players';
 import { handPairToPbn } from '../../core/models/pbn-builder';
 import { normalizeGeneratedHand } from '../utils/normalize-generated-hand';
+import { I18nService } from '../../core/i18n/i18n.service';
+import { TranslatableError } from '../../core/i18n/translatable-error';
 
 @Component({
   selector: 'app-hand-generation',
@@ -58,6 +61,7 @@ import { normalizeGeneratedHand } from '../utils/normalize-generated-hand';
     GeneratedHandsViewComponent,
     MatTooltip,
     PlayerHandParametersComponent,
+    TranslocoPipe,
   ],
   templateUrl: './hand-generation.html',
   styleUrl: './hand-generation.scss',
@@ -65,6 +69,7 @@ import { normalizeGeneratedHand } from '../utils/normalize-generated-hand';
 export class HandGeneration {
   private readonly handGenerationService = inject(HandGenerationService);
   private readonly handGenerationPdfService = inject(HandGenerationPdfService);
+  private readonly i18n = inject(I18nService);
 
   protected readonly isLoading = signal(false);
   protected readonly isExporting = signal(false);
@@ -215,7 +220,7 @@ export class HandGeneration {
           this.contractScores.set(allScores);
         },
         error: (generationError: Error) => {
-          this.error.set(generationError.message || 'Failed to generate hands.');
+          this.error.set(generationError.message || this.i18n.t('handGeneration.errors.generate'));
         },
       });
   }
@@ -397,7 +402,7 @@ export class HandGeneration {
 
       URL.revokeObjectURL(url);
     } catch (exportError) {
-      this.error.set(exportError instanceof Error ? exportError.message : 'Failed to export PBN.');
+      this.error.set(this.exportErrorMessage(exportError));
     } finally {
       this.isExporting.set(false);
     }  }
@@ -434,6 +439,15 @@ export class HandGeneration {
     });
   }
 
+  private exportErrorMessage(exportError: unknown): string {
+    if (exportError instanceof TranslatableError) {
+      const player = exportError.params?.['player'];
+      const params = player ? { ...exportError.params, player: this.i18n.t(`players.${player}`) } : exportError.params;
+      return this.i18n.t(exportError.key, params);
+    }
+    return exportError instanceof Error ? exportError.message : this.i18n.t('handGeneration.errors.exportPbn');
+  }
+
   private buildPlayerConstraint(
     minPoints: number,
     maxPoints: number,
@@ -454,8 +468,8 @@ export class HandGeneration {
     return {
       ...(shortText ? { shortText: shortText } : {}),
       overview: shortText
-        ? `North condition: ${condition}; ${shortText}`
-        : `North condition: ${condition}`,
+        ? this.i18n.t('handGeneration.north.overviewWithText', { condition, text: shortText })
+        : this.i18n.t('handGeneration.north.overview', { condition }),
     };
   }
 
@@ -465,13 +479,15 @@ export class HandGeneration {
       .filter((description): description is string => description !== null);
 
     return [
-      `${this.describeRange(this.northMinPoints(), this.northMaxPoints())} HCP`,
+      this.i18n.t('handGeneration.north.points', { range: this.describeRange(this.northMinPoints(), this.northMaxPoints()) }),
       ...suitParts,
     ].join(', ');
   }
 
   private describeAdvancedNorthCondition(): string {
-    return `${this.describeRange(this.northMinPoints(), this.northMaxPoints())} HCP, advanced suit conditions`;
+    return this.i18n.t('handGeneration.north.advanced', {
+      range: this.describeRange(this.northMinPoints(), this.northMaxPoints()),
+    });
   }
 
   private describeSuitRange(suit: SuitChar, range: Range): string | null {
@@ -479,7 +495,7 @@ export class HandGeneration {
       return null;
     }
 
-    return `${this.describeRange(range.min, range.max)} ${this.suitSymbol(suit)}`;
+    return this.i18n.t(`handGeneration.north.suit${suit}`, { range: this.describeRange(range.min, range.max) });
   }
 
   private describeRange(min: number, max: number): string {
@@ -492,15 +508,6 @@ export class HandGeneration {
     }
 
     return `${min}-${max}`;
-  }
-
-  private suitSymbol(suit: SuitChar): string {
-    switch (suit) {
-      case 'S': return 'spades';
-      case 'H': return 'hearts';
-      case 'D': return 'diamonds';
-      case 'C': return 'clubs';
-    }
   }
 
   private createNextDefaultQueryGroup(): QueryGroup {

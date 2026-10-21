@@ -26,11 +26,12 @@ export interface HandConstraintState {
   suitQualitySelections: SuitQualitySelections;
 }
 
+/** `label` is a translation key. */
 export const SUIT_OPTIONS: SuitOption[] = [
-  { label: 'Spades', value: 'SPADES', symbol: '♠', red: false },
-  { label: 'Hearts', value: 'HEARTS', symbol: '♥', red: true },
-  { label: 'Diamonds', value: 'DIAMONDS', symbol: '♦', red: true },
-  { label: 'Clubs', value: 'CLUBS', symbol: '♣', red: false },
+  { label: 'denominations.SPADES', value: 'SPADES', symbol: '♠', red: false },
+  { label: 'denominations.HEARTS', value: 'HEARTS', symbol: '♥', red: true },
+  { label: 'denominations.DIAMONDS', value: 'DIAMONDS', symbol: '♦', red: true },
+  { label: 'denominations.CLUBS', value: 'CLUBS', symbol: '♣', red: false },
 ];
 
 export const SUIT_QUALITY_RANK_OPTIONS: SuitQualityRankOption[] = [
@@ -43,10 +44,11 @@ export const SUIT_QUALITY_RANK_OPTIONS: SuitQualityRankOption[] = [
   { label: '8', value: 'EIGHT' },
 ];
 
+/** `label` is a translation key. */
 export const EVALUATOR_OPTIONS: EvaluatorOption[] = [
-  { label: 'Standard', value: 'standard' },
-  { label: 'Kaplan-Rubens', value: 'kaplan-rubens' },
-  { label: 'Bergen', value: 'bergen' },
+  { label: 'evaluators.standard', value: 'standard' },
+  { label: 'evaluators.kaplanRubens', value: 'kaplan-rubens' },
+  { label: 'evaluators.bergen', value: 'bergen' },
 ];
 
 export function createEmptySuitQualitySelections(): SuitQualitySelections {

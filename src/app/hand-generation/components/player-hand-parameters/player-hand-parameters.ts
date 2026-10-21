@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatTooltip } from '@angular/material/tooltip';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 import { type SuitChar } from '../../../core/models/cards';
 import {
@@ -24,7 +25,7 @@ import {Player} from '../../../core/models/players';
 @Component({
   selector: 'app-player-hand-parameters',
   standalone: true,
-  imports: [CommonModule, FormsModule, MatTooltip, AdvancedQueryBuilderComponent],
+  imports: [CommonModule, FormsModule, MatTooltip, AdvancedQueryBuilderComponent, TranslocoPipe],
   templateUrl: './player-hand-parameters.html',
   styleUrl: './player-hand-parameters.scss',
 })

@@ -1,32 +1,47 @@
-<h1 class="page-title">Bridge Hand Analysis</h1>
+<h1 class="page-title">{{ 'analyzer.title' | transloco }}</h1>
 
 <p class="muted">
-  Upload a PBN file, review the 4 hands, pick a contract + declarer, then run single-dummy analysis.
+  {{ 'analyzer.intro' | transloco }}
 </p>
 
 <mat-card class="panel-card">
   <mat-card-header>
-    <mat-card-title>1) Choose deal input</mat-card-title>
+    <mat-card-title>{{ 'analyzer.step1' | transloco }}</mat-card-title>
   </mat-card-header>
   <mat-card-content>
     <div class="row">
+      <!-- the native file input renders its texts in the browser language, so it is hidden behind a translated button -->
       <input
+        #pbnFileInput
+        class="visually-hidden"
         type="file"
         accept=".pbn,text/plain"
+        tabindex="-1"
+        aria-hidden="true"
         (change)="onPbnFileSelected($event)"
-        matTooltip="Select a PBN file to analyze"
       />
+      <button
+        mat-stroked-button
+        type="button"
+        (click)="pbnFileInput.click()"
+        [matTooltip]="'analyzer.fileTooltip' | transloco"
+      >
+        {{ 'analyzer.chooseFile' | transloco }}
+      </button>
+      @if (!pbnFileName()) {
+        <span class="muted">{{ 'analyzer.noFileChosen' | transloco }}</span>
+      }
 
       <button mat-stroked-button type="button" (click)="openHandPickerDialog()">
-        Pick North / South cards
+        {{ 'analyzer.pickNorthSouth' | transloco }}
       </button>
 
       @if (pbnFileName()) {
-        <span class="muted">Selected: <strong>{{ pbnFileName() }}</strong></span>
+        <span class="muted">{{ 'analyzer.selectedFile' | transloco }} <strong>{{ pbnFileName() }}</strong></span>
       }
 
       @if (isManualNsMode()) {
-        <span class="muted">Using manually selected North/South hands.</span>
+        <span class="muted">{{ 'analyzer.usingManualHands' | transloco }}</span>
       }
     </div>
   </mat-card-content>
@@ -34,7 +49,7 @@
 
 @if (error()) {
   <div class="error">
-    <strong>Error:</strong> {{ error() }}
+    <strong>{{ 'common.error' | transloco }}</strong> {{ error() }}
   </div>
 }
 
@@ -42,14 +57,14 @@
   @if (multipleDeals()) {
     <mat-card class="panel-card">
       <mat-card-header>
-        <mat-card-title>2) Choose one deal for analysis
+        <mat-card-title>{{ 'analyzer.step2' | transloco }}
           @if (selectedDealLabel()) {
-            <span class="selected-deal-title">— selected: {{ selectedDealLabel() }}</span>
+            <span class="selected-deal-title">{{ 'analyzer.selectedDeal' | transloco: { label: selectedDealLabel() } }}</span>
           }</mat-card-title>
       </mat-card-header>
       <mat-card-content>
         <div class="muted small">
-          Scroll through the imported deals and select exactly one deal to analyze.
+          {{ 'analyzer.chooseDealHint' | transloco }}
         </div>
 
         <div class="deals-scroll-pane">
@@ -63,7 +78,7 @@
                   [checked]="selectedDealIndex() === item.index"
                   (change)="selectDealForAnalysis(item.index)"
                 >
-                  Use this deal for analysis
+                  {{ 'analyzer.useThisDeal' | transloco }}
                 </mat-radio-button>
               </div>
 
@@ -89,21 +104,21 @@
 
   <mat-card class="panel-card">
     <mat-card-header>
-      <mat-card-title>3) Choose contract and analysis parameters</mat-card-title>
+      <mat-card-title>{{ 'analyzer.step3' | transloco }}</mat-card-title>
     </mat-card-header>
     <mat-card-content>
       <div class="form">
         <mat-form-field appearance="outline">
-          <mat-label>Strain</mat-label>
+          <mat-label>{{ 'analyzer.strain' | transloco }}</mat-label>
           <mat-select [value]="denomination()" (selectionChange)="setDenominationFromSelect($event.value)">
             @for (d of denominations; track d) {
-              <mat-option [value]="d">{{ d }}</mat-option>
+              <mat-option [value]="d">{{ 'denominations.' + d | transloco }}</mat-option>
             }
           </mat-select>
         </mat-form-field>
 
         <mat-form-field appearance="outline">
-          <mat-label>Level</mat-label>
+          <mat-label>{{ 'analyzer.level' | transloco }}</mat-label>
           <mat-select [value]="level()" (selectionChange)="setLevelFromSelect($event.value)">
             @for (l of levels; track l) {
               <mat-option [value]="l">{{ l }}</mat-option>
@@ -112,22 +127,22 @@
         </mat-form-field>
 
         <mat-form-field appearance="outline">
-          <mat-label>Declarer</mat-label>
+          <mat-label>{{ 'analyzer.declarer' | transloco }}</mat-label>
           <mat-select [value]="declarer()" (selectionChange)="setDeclarerFromSelect($event.value)">
             @for (p of players; track p) {
-              <mat-option [value]="p">{{ playerLabel[p] }}</mat-option>
+              <mat-option [value]="p">{{ 'players.' + p | transloco }}</mat-option>
             }
           </mat-select>
         </mat-form-field>
 
         <mat-form-field appearance="outline">
-          <mat-label>Dummy</mat-label>
-          <input matInput [value]="dummyLabel()" readonly />
-          <mat-hint>Dummy is always declarer’s partner.</mat-hint>
+          <mat-label>{{ 'analyzer.dummy' | transloco }}</mat-label>
+          <input matInput [value]="'players.' + dummyPlayer() | transloco" readonly />
+          <mat-hint>{{ 'analyzer.dummyHint' | transloco }}</mat-hint>
         </mat-form-field>
 
         <mat-form-field appearance="outline">
-          <mat-label>Samples</mat-label>
+          <mat-label>{{ 'analyzer.samples' | transloco }}</mat-label>
           <input
             matInput
             type="number"
@@ -136,17 +151,15 @@
             step="1"
             [value]="samples()"
             (input)="setSamplesFromInput($any($event.target).value)"
-            matTooltip="Number of samples to use in the analysis. The higher the number, the more accurate, but it takes longer. It's capped at 2000"
+            [matTooltip]="'analyzer.samplesTooltip' | transloco"
           />
         </mat-form-field>
       </div>
 
       <section class="constraints" aria-labelledby="constraints-title">
-        <h3 id="constraints-title">Hand constraints (optional)</h3>
+        <h3 id="constraints-title">{{ 'analyzer.constraintsTitle' | transloco }}</h3>
         <p class="muted small">
-          Describe what you know about the other hands, e.g. from the bidding. Constrained hands are dealt
-          randomly so that every sample matches; their cards in the deal (if any) are ignored.
-          The defenders are always dealt randomly, with or without constraints.
+          {{ 'analyzer.constraintsHint' | transloco }}
         </p>
 
         <div class="constraint-toggles">
@@ -166,7 +179,7 @@
             @for (p of constrainedPlayers(); track p) {
               <app-hand-constraint-editor
                 [player]="p"
-                [title]="playerLabel[p]"
+                [title]="'players.' + p | transloco"
                 [state]="constraintStates()[p]"
                 (stateChange)="setConstraintState(p, $event)"
               />
@@ -174,13 +187,13 @@
           </div>
 
           <mat-form-field appearance="outline" class="evaluator-field">
-            <mat-label>Point count</mat-label>
+            <mat-label>{{ 'analyzer.pointCount' | transloco }}</mat-label>
             <mat-select [value]="evaluator()" (selectionChange)="setEvaluatorFromSelect($event.value)">
               @for (o of evaluatorOptions; track o.value) {
-                <mat-option [value]="o.value">{{ o.label }}</mat-option>
+                <mat-option [value]="o.value">{{ o.label | transloco }}</mat-option>
               }
             </mat-select>
-            <mat-hint>Used for the HCP ranges of the constraints.</mat-hint>
+            <mat-hint>{{ 'analyzer.pointCountHint' | transloco }}</mat-hint>
           </mat-form-field>
         }
       </section>
@@ -190,12 +203,12 @@
           @if (loading()) {
             <mat-progress-spinner diameter="18" mode="indeterminate" aria-hidden="true"></mat-progress-spinner>
           }
-          <span>{{ loading() ? 'Running…' : 'Analyze' }}</span>
+          <span>{{ (loading() ? 'analyzer.running' : 'analyzer.analyze') | transloco }}</span>
         </button>
 
         @if (loading()) {
           <div class="muted small loading-hint" role="status" aria-live="polite">
-            Analyzing… this can take 5–30 seconds{{ hasConstraints() ? ', or longer with hand constraints' : '' }}.
+            {{ (hasConstraints() ? 'analyzer.analyzingWithConstraints' : 'analyzer.analyzing') | transloco }}
           </div>
         }
       </div>
@@ -206,49 +219,48 @@
 @if (response()) {
   <mat-card class="panel-card results" id="results">
     <mat-card-header>
-      <mat-card-title>Results</mat-card-title>
+      <mat-card-title>{{ 'analyzer.results' | transloco }}</mat-card-title>
     </mat-card-header>
     <mat-card-content>
       @if (sampleShortfall(); as shortfall) {
         <div class="warning" role="status">
-          Only {{ shortfall.found }} of {{ shortfall.requested }} requested deals matching the hand constraints
-          could be generated, so the results are less precise. Loosening the constraints helps.
+          {{ 'analyzer.sampleShortfall' | transloco: shortfall }}
         </div>
       }
 
       <div class="summary summary-2col">
         <div class="summary-item">
-          <div class="summary-label" matTooltip="Number of samples used in the analysis">Samples</div>
+          <div class="summary-label" [matTooltip]="'analyzer.samplesUsedTooltip' | transloco">{{ 'analyzer.samples' | transloco }}</div>
           <div class="summary-value">{{ response()!.samples }}</div>
         </div>
 
         <div class="summary-item">
-          <div class="summary-label" matTooltip="Number of times the contract was successful">Successes</div>
+          <div class="summary-label" [matTooltip]="'analyzer.successesTooltip' | transloco">{{ 'analyzer.successes' | transloco }}</div>
           <div class="summary-value">{{ response()!.successes }}</div>
         </div>
 
         <div class="summary-item">
-          <div class="summary-label" matTooltip="Probability of success based on the analysis">Success probability</div>
+          <div class="summary-label" [matTooltip]="'analyzer.successProbabilityTooltip' | transloco">{{ 'analyzer.successProbability' | transloco }}</div>
           <div class="summary-value">{{ response()!.successProbability | percentValue:1 }}</div>
         </div>
 
         <div class="summary-item">
-          <div class="summary-label" matTooltip="Range within which the true success probability is expected to lie with 95% confidence">95% Confidence Interval</div>
+          <div class="summary-label" [matTooltip]="'analyzer.confidenceTooltip' | transloco">{{ 'analyzer.confidence' | transloco }}</div>
           <div class="summary-value">{{ response()!.confidence95 | confidenceInterval:2 }}</div>
         </div>
       </div>
 
-      <h3>Tricks histogram</h3>
+      <h3>{{ 'analyzer.histogram' | transloco }}</h3>
 
       @if (histogramRows().length === 0) {
-        <div class="muted small">No histogram data returned.</div>
+        <div class="muted small">{{ 'analyzer.noHistogram' | transloco }}</div>
       } @else {
         <table class="hist-table">
           <thead>
           <tr>
-            <th scope="col" matTooltip="How often a given number of tricks were made">Tricks</th>
-            <th scope="col" class="num">Count</th>
-            <th scope="col" class="num">Percent</th>
+            <th scope="col" [matTooltip]="'analyzer.tricksTooltip' | transloco">{{ 'analyzer.tricks' | transloco }}</th>
+            <th scope="col" class="num">{{ 'analyzer.count' | transloco }}</th>
+            <th scope="col" class="num">{{ 'analyzer.percent' | transloco }}</th>
           </tr>
           </thead>
           <tbody>

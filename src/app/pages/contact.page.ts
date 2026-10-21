@@ -1,8 +1,9 @@
 import {Component, computed} from '@angular/core';
+import {TranslocoPipe} from '@jsverse/transloco';
 
 @Component({
   selector: 'app-contact-page',
-  standalone: true,
+  imports: [TranslocoPipe],
   templateUrl: './contact.page.html',
 })
 export class ContactPage {

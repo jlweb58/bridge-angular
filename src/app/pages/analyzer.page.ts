@@ -4,7 +4,7 @@ import {SingleDummyService} from '../core/services/single-dummy.service';
 
 import type {Deal} from '../core/models/deal';
 import type {Player} from '../core/models/players';
-import {PLAYER_LABEL, PLAYERS} from '../core/models/players';
+import {PLAYERS} from '../core/models/players';
 
 import type {Denomination, Level} from '../core/models/contracts';
 import {DENOMINATIONS, LEVELS} from '../core/models/contracts';
@@ -33,6 +33,14 @@ import {
   type HandConstraintState,
 } from '../hand-generation/utils/hand-constraint-state';
 import type {HandConstraint, HandEvaluator} from '../hand-generation/models/hand-generation-api.models';
+import {TranslocoPipe} from '@jsverse/transloco';
+import {I18nService} from '../core/i18n/i18n.service';
+
+const SAMPLES_ERROR_KEYS = [
+  'analyzer.errors.samplesInteger',
+  'analyzer.errors.samplesPositive',
+  'analyzer.errors.samplesMax',
+];
 
 const PARTNER: Record<Player, Player> = {
   NORTH: 'SOUTH',
@@ -48,10 +56,11 @@ type DealSource = 'PBN' | 'MANUAL_NS';
   standalone: true,
   templateUrl: './analyzer.page.html',
   styleUrl: './analyzer.page.scss',
-  imports: [MatTooltip, MatButton, MatCard, MatCardTitle, MatCardContent, MatProgressSpinner, MatFormField, MatLabel, MatSelect, MatOption, MatHint, MatInput, MatCardHeader, PercentValuePipe, ConfidenceIntervalPipe, DealDisplayComponent, MatRadioButton, MatCheckbox, HandConstraintEditorComponent],
+  imports: [MatTooltip, MatButton, MatCard, MatCardTitle, MatCardContent, MatProgressSpinner, MatFormField, MatLabel, MatSelect, MatOption, MatHint, MatInput, MatCardHeader, PercentValuePipe, ConfidenceIntervalPipe, DealDisplayComponent, MatRadioButton, MatCheckbox, HandConstraintEditorComponent, TranslocoPipe],
 })
 export class AnalyzerPage {
   private readonly singleDummyService = inject(SingleDummyService);
+  private readonly i18n = inject(I18nService);
   private readonly document = inject(DOCUMENT);
   private readonly dialog = inject(MatDialog);
 
@@ -66,7 +75,7 @@ export class AnalyzerPage {
     const deal = this.deal();
     if (!deal) return null;
 
-    return deal.board ? `Board ${deal.board}` : `Deal ${this.selectedDealIndex() + 1}`;
+    return this.dealLabel(deal, this.selectedDealIndex());
   });
   protected readonly dealSource = signal<DealSource | null>(null);
 
@@ -74,13 +83,11 @@ export class AnalyzerPage {
   protected readonly denominations = DENOMINATIONS;
   protected readonly levels = LEVELS;
   protected readonly players = PLAYERS;
-  protected readonly playerLabel = PLAYER_LABEL;
 
   protected readonly denomination = signal<Denomination>('SPADES');
   protected readonly level = signal<Level>(4);
   protected readonly declarer = signal<Player>('SOUTH');
   protected readonly dummyPlayer = computed<Player>(() => PARTNER[this.declarer()]);
-  protected readonly dummyLabel = computed(() => this.playerLabel[this.dummyPlayer()]);
   protected readonly samples = signal<number>(500);
 
   // --- Optional hand constraints (dummy and defenders) ---
@@ -120,12 +127,12 @@ export class AnalyzerPage {
 
   protected readonly dealDisplayItems = computed(() =>
     this.deals().map((deal, index) => {
-      const boardLabel = deal.board ? `Board ${deal.board}` : `Deal ${index + 1}`;
-
       return {
         deal,
         index,
-        title: this.deals().length > 1 ? `${boardLabel} (N/E/S/W)` : undefined,
+        title: this.deals().length > 1
+          ? this.i18n.t('analyzer.dealTitle', { label: this.dealLabel(deal, index) })
+          : undefined,
       };
     }),
   );
@@ -176,7 +183,7 @@ export class AnalyzerPage {
     this.pbnFileName.set(file.name);
 
     const reader = new FileReader();
-    reader.onerror = () => this.error.set('Failed to read file.');
+    reader.onerror = () => this.error.set(this.i18n.t('analyzer.errors.readFile'));
     reader.onload = () => {
       try {
         const text = String(reader.result ?? '');
@@ -184,7 +191,7 @@ export class AnalyzerPage {
 
         this.applyDeals(parsePbnToDeals(text), 'PBN');
       } catch (e: unknown) {
-        const msg = e instanceof Error ? e.message : 'Failed to parse PBN.';
+        const msg = e instanceof Error ? e.message : this.i18n.t('analyzer.errors.parsePbn');
         this.error.set(msg);
         this.deals.set([]);
         this.selectedDealIndex.set(0);
@@ -207,11 +214,11 @@ export class AnalyzerPage {
   }
 
   protected constraintToggleLabel(player: Player): string {
-    const name = this.playerLabel[player];
-    if (player !== this.dummyPlayer()) return `Constrain ${name}`;
+    const name = this.i18n.t(`players.${player}`);
+    if (player !== this.dummyPlayer()) return this.i18n.t('analyzer.constrain', { name });
     return this.dummyHasCards()
-      ? `Constrain ${name} (dummy) instead of using its cards`
-      : `Constrain ${name} (dummy) — no cards were picked`;
+      ? this.i18n.t('analyzer.constrainDummyWithCards', { name })
+      : this.i18n.t('analyzer.constrainDummyNoCards', { name });
   }
 
   protected setConstraintEnabled(player: Player, enabled: boolean): void {
@@ -225,7 +232,7 @@ export class AnalyzerPage {
   protected setEvaluatorFromSelect(value: string): void {
     const option = EVALUATOR_OPTIONS.find((o) => o.value === value);
     if (!option) {
-      this.error.set(`Invalid evaluator "${value}".`);
+      this.error.set(this.i18n.t('analyzer.errors.invalidEvaluator', { value }));
       return;
     }
     this.evaluator.set(option.value);
@@ -233,7 +240,7 @@ export class AnalyzerPage {
 
   protected setDeclarerFromSelect(value: string): void {
     if (!PLAYERS.includes(value as Player)) {
-      this.error.set(`Invalid declarer "${value}". Must be one of ${PLAYERS.join(', ')}.`);
+      this.error.set(this.i18n.t('analyzer.errors.invalidDeclarer', { value, allowed: PLAYERS.join(', ') }));
       return;
     }
     this.declarer.set(value as Player);
@@ -241,7 +248,7 @@ export class AnalyzerPage {
 
   protected setDenominationFromSelect(value: string): void {
     if (!DENOMINATIONS.includes(value as Denomination)) {
-      this.error.set(`Invalid strain "${value}". Must be one of ${DENOMINATIONS.join(', ')}.`);
+      this.error.set(this.i18n.t('analyzer.errors.invalidStrain', { value, allowed: DENOMINATIONS.join(', ') }));
       return;
     }
     this.denomination.set(value as Denomination);
@@ -251,19 +258,19 @@ export class AnalyzerPage {
     const n = Number(value);
 
     if (!Number.isFinite(n) || !Number.isInteger(n)) {
-      this.error.set('Samples must be an integer.');
+      this.error.set(this.i18n.t('analyzer.errors.samplesInteger'));
       return;
     }
     if (n <= 0) {
-      this.error.set('Samples must be a positive number.');
+      this.error.set(this.i18n.t('analyzer.errors.samplesPositive'));
       return;
     }
     if (n > 2000) {
-      this.error.set('Samples must be 2000 or less.');
+      this.error.set(this.i18n.t('analyzer.errors.samplesMax'));
       this.samples.set(2000);
       return;
     }
-    if (this.error()?.startsWith('Samples')) {
+    if (SAMPLES_ERROR_KEYS.some((key) => this.error() === this.i18n.t(key))) {
       this.error.set(null);
     }
 
@@ -273,7 +280,7 @@ export class AnalyzerPage {
   protected setLevelFromSelect(value: string): void {
     const n = Number(value);
     if (!LEVELS.includes(n as Level)) {
-      this.error.set(`Invalid level "${value}". Must be 1..7.`);
+      this.error.set(this.i18n.t('analyzer.errors.invalidLevel', { value }));
       return;
     }
     this.level.set(n as Level);
@@ -285,18 +292,18 @@ export class AnalyzerPage {
 
     const deal = this.deal();
     if (!deal) {
-      this.error.set('Please upload a PBN file first.');
+      this.error.set(this.i18n.t('analyzer.errors.noDeal'));
       return;
     }
 
     const samples = Number(this.samples());
     if (!Number.isFinite(samples) || samples <= 0) {
-      this.error.set('Samples must be a positive number.');
+      this.error.set(this.i18n.t('analyzer.errors.samplesPositive'));
       return;
     }
 
     if (!hasFullHand(deal, this.declarer())) {
-      this.error.set(`Declarer ${this.playerLabel[this.declarer()]} has no cards. Choose a declarer whose hand is known.`);
+      this.error.set(this.i18n.t('analyzer.errors.declarerNoCards', { name: this.i18n.t(`players.${this.declarer()}`) }));
       return;
     }
 
@@ -312,7 +319,7 @@ export class AnalyzerPage {
         setTimeout(() => this.scrollToResults(), 0);
       },
       error: (err: unknown) => {
-        const message = err instanceof Error ? err.message : 'Request failed.';
+        const message = err instanceof Error ? err.message : this.i18n.t('analyzer.errors.requestFailed');
         this.error.set(message);
         this.loading.set(false);
       },
@@ -374,6 +381,12 @@ export class AnalyzerPage {
     }
 
     return request;
+  }
+
+  private dealLabel(deal: Deal, index: number): string {
+    return deal.board
+      ? this.i18n.t('analyzer.board', { board: deal.board })
+      : this.i18n.t('analyzer.deal', { number: index + 1 });
   }
 
   private resetAnalysisState(): void {

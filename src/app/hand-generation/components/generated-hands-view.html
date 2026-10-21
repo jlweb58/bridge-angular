@@ -6,13 +6,16 @@
   @for (pair of hands(); track trackByIndex($index)) {
     <section class="pair-card">
       <header class="pair-header">
-        <h3>Hand {{ $index + 1 }}</h3>
-        <span class="dealer-vulnerability">Dealer: {{ pair.dealer | titlecase }}, Vulnerable: {{ pair.vulnerability }}</span>
+        <h3>{{ 'generatedHands.hand' | transloco: { number: $index + 1 } }}</h3>
+        <span class="dealer-vulnerability">{{ 'generatedHands.dealerVulnerable' | transloco: {
+          dealer: ('players.' + pair.dealer | transloco),
+          vulnerability: ('vulnerability.' + pair.vulnerability | transloco)
+        } }}</span>
       </header>
 
       <div class="pair-grid">
         <div class="hand-column">
-          <div class="hand-title">West</div>
+          <div class="hand-title">{{ 'players.WEST' | transloco }}</div>
 
           <div class="hand-suits">
             @for (suit of suitChars; track suit) {
@@ -27,7 +30,7 @@
         </div>
 
         <div class="hand-column">
-          <div class="hand-title">East</div>
+          <div class="hand-title">{{ 'players.EAST' | transloco }}</div>
 
           <div class="hand-suits">
             @for (suit of suitChars; track suit) {
@@ -43,7 +46,7 @@
       </div>
       @if ((pair.contractScores?.length ?? 0) > 0) {
         <div class="pair-contract-scores">
-          <div class="pair-contract-title">Contract results</div>
+          <div class="pair-contract-title">{{ 'generatedHands.contractResults' | transloco }}</div>
           <div class="pair-contract-list">
             @for (score of pair.contractScores ?? []; track $index) {
               <div class="pair-contract-row">

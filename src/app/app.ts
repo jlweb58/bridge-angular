@@ -8,6 +8,8 @@ import {MatCard, MatCardContent} from '@angular/material/card';
 import {MatMenu, MatMenuItem, MatMenuModule, MatMenuTrigger} from '@angular/material/menu';
 import {MatDivider, MatDividerModule} from '@angular/material/divider';
 import {MatIcon} from '@angular/material/icon';
+import {TranslocoPipe} from '@jsverse/transloco';
+import {LanguageSwitcher} from './core/i18n/language-switcher';
 
 /** Custom options the configure the tooltip's default show/hide delays. */
 export const myCustomTooltipDefaults: MatTooltipDefaultOptions = {
@@ -22,7 +24,8 @@ export const myCustomTooltipDefaults: MatTooltipDefaultOptions = {
   templateUrl: './app.html',
   styleUrl: './app.scss',
   providers: [{provide: MAT_TOOLTIP_DEFAULT_OPTIONS, useValue: myCustomTooltipDefaults}],
-  imports: [RouterOutlet, RouterLink, MatButton, RouterLinkActive, MatToolbar, MatCardContent, MatCard, MatMenu, MatMenuTrigger, MatDivider, MatMenuItem, MatIcon
+  imports: [RouterOutlet, RouterLink, MatButton, RouterLinkActive, MatToolbar, MatCardContent, MatCard, MatMenu, MatMenuTrigger, MatDivider, MatMenuItem, MatIcon,
+    TranslocoPipe, LanguageSwitcher
   ]
 })
 export class App {

@@ -1,6 +1,6 @@
 <div class="query-builder">
   <p class="query-builder-hint">
-    Build nested suit-length requirements using AND / OR groups.
+    {{ 'queryBuilder.hint' | transloco }}
   </p>
 
   <ng-container
@@ -16,26 +16,26 @@
   <div class="query-group">
     <div class="query-group-header">
       <label class="field inline query-operator-field">
-        <span>Require</span>
+        <span>{{ 'queryBuilder.require' | transloco }}</span>
         <select
           [ngModel]="group.operator"
           (ngModelChange)="groupOperatorChange.emit({ groupId: group.id, operator: $event })"
         >
-          <option value="AND">AND</option>
-          <option value="OR">OR</option>
+          <option value="AND">{{ 'queryBuilder.and' | transloco }}</option>
+          <option value="OR">{{ 'queryBuilder.or' | transloco }}</option>
         </select>
       </label>
 
       <div class="query-actions">
         <button type="button" class="secondary compact-button" (click)="addRule.emit(group.id)">
-          Add rule
+          {{ 'queryBuilder.addRule' | transloco }}
         </button>
         <button type="button" class="secondary compact-button" (click)="addGroup.emit(group.id)">
-          Add group
+          {{ 'queryBuilder.addGroup' | transloco }}
         </button>
         @if (!root) {
           <button type="button" class="secondary compact-button danger-button" (click)="removeNode.emit(group.id)">
-            Remove group
+            {{ 'queryBuilder.removeGroup' | transloco }}
           </button>
         }
       </div>
@@ -44,7 +44,7 @@
     <div class="query-children">
       @if (group.children.length === 0) {
         <p class="empty-query">
-          No conditions yet. Add a rule or group.
+          {{ 'queryBuilder.empty' | transloco }}
         </p>
       }
 
@@ -52,19 +52,19 @@
         @if (isQueryRule(node)) {
           <div class="query-rule">
             <label class="field inline">
-              <span>Suit</span>
+              <span>{{ 'queryBuilder.suit' | transloco }}</span>
               <select
                 [ngModel]="node.suit"
                 (ngModelChange)="ruleSuitChange.emit({ ruleId: node.id, suit: $event })"
               >
                 @for (suit of suitOptions(); track suit.value) {
-                  <option [value]="suit.value"> {{ suit.label }}</option>
+                  <option [value]="suit.value"> {{ suit.label | transloco }}</option>
                 }
               </select>
             </label>
 
             <label class="field inline">
-              <span>Min</span>
+              <span>{{ 'common.min' | transloco }}</span>
               <input
                 type="number"
                 min="0"
@@ -75,7 +75,7 @@
             </label>
 
             <label class="field inline">
-              <span>Max</span>
+              <span>{{ 'common.max' | transloco }}</span>
               <input
                 type="number"
                 min="0"
@@ -86,11 +86,11 @@
             </label>
 
             <span class="query-rule-summary">
-              {{ suitOptionLabel(node.suit) }} {{ node.min }}–{{ node.max }}
+              {{ suitOptionLabel(node.suit) | transloco }} {{ node.min }}–{{ node.max }}
             </span>
 
             <button type="button" class="secondary compact-button danger-button" (click)="removeNode.emit(node.id)">
-              Remove
+              {{ 'common.remove' | transloco }}
             </button>
           </div>
         } @else {

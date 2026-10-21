@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import pdfMake from 'pdfmake/build/pdfmake';
 import pdfFonts from 'pdfmake/build/vfs_fonts';
 import type { Content, Margins, TDocumentDefinitions } from 'pdfmake/interfaces';
@@ -6,6 +6,7 @@ import type { Content, Margins, TDocumentDefinitions } from 'pdfmake/interfaces'
 import { type CardCode, ranksForSuit, type SuitChar } from '../../core/models/cards';
 import type { GeneratedHandPair } from '../models/hand-generation-api.models';
 import { Player } from '../../core/models/players';
+import { I18nService } from '../../core/i18n/i18n.service';
 
 type PdfMakeLike = {
   vfs?: Record<string, string>;
@@ -21,6 +22,7 @@ interface PdfExportOptions {
   providedIn: 'root',
 })
 export class HandGenerationPdfService {
+  private readonly i18n = inject(I18nService);
   private pdfReady = false;
 
   exportBothPdfs(hands: GeneratedHandPair[], batchId: string): void {
@@ -55,8 +57,8 @@ export class HandGenerationPdfService {
         lineHeight: 1.15,
       },
       content: [
-        { text: 'Hand overview', style: 'title' },
-        { text: `Batch ${batchId}`, style: 'subtitle' },
+        { text: this.i18n.t('pdf.overviewTitle'), style: 'title' },
+        { text: this.i18n.t('pdf.batch', { batchId }), style: 'subtitle' },
         ...(northDescription
           ? [{ text: northDescription, style: 'batchNorthDescription' } as Content]
           : []),
@@ -107,7 +109,8 @@ export class HandGenerationPdfService {
     this.ensurePdfMakeReady();
 
     const batchId = options.batchId;
-    const filename = `${this.prettyPlayer(player)}_${batchId}.pdf`;
+    // file names stay language-neutral so they match the PBN export
+    const filename = `${player.charAt(0) + player.slice(1).toLowerCase()}_${batchId}.pdf`;
     const northDescription = this.northShortDescription(hands);
 
     const handBlocks = hands.map((pair, index) => this.buildHandSection(pair, index, player));
@@ -148,8 +151,8 @@ export class HandGenerationPdfService {
         lineHeight: 1.2,
       },
       content: [
-        { text: `${this.prettyPlayer(player)} hand practice`, style: 'title' },
-        { text: `Batch ${batchId}`, style: 'subtitle' },
+        { text: this.i18n.t('pdf.practiceTitle', { player: this.prettyPlayer(player) }), style: 'title' },
+        { text: this.i18n.t('pdf.batch', { batchId }), style: 'subtitle' },
         ...(northDescription
           ? [{ text: northDescription, style: 'batchNorthDescription' } as Content]
           : []),
@@ -209,17 +212,12 @@ export class HandGenerationPdfService {
           columns: [
             {
               width: 'auto',
-              text: `Hand ${index + 1}`,
+              text: this.i18n.t('pdf.hand', { number: index + 1 }),
               style: 'pairTitle',
             },
             {
               width: '*',
-              text: [
-                { text: 'Dealer: ', style: 'handMeta' },
-                { text: this.prettyPlayer(pair.dealer), style: 'handMeta' },
-                { text: '   Vul: ', style: 'handMeta' },
-                { text: pair.vulnerability, style: 'handMeta' },
-              ],
+              text: this.handMeta(pair),
               margin: [40, 0, 0, 0],
               noWrap: true,
             },
@@ -298,7 +296,16 @@ export class HandGenerationPdfService {
   }
 
   private prettyPlayer(player: Player): string {
-    return player.charAt(0) + player.slice(1).toLowerCase();
+    return this.i18n.t(`players.${player}`);
+  }
+
+  private handMeta(pair: GeneratedHandPair): Content[] {
+    return [
+      { text: this.i18n.t('pdf.dealer'), style: 'handMeta' },
+      { text: this.prettyPlayer(pair.dealer), style: 'handMeta' },
+      { text: '   ' + this.i18n.t('pdf.vulnerable'), style: 'handMeta' },
+      { text: this.i18n.t(`vulnerability.${pair.vulnerability}`), style: 'handMeta' },
+    ];
   }
 
   private northShortDescription(hands: GeneratedHandPair[]): string | null {
@@ -317,15 +324,10 @@ export class HandGenerationPdfService {
     const stackItems: Content[] = [
       {
         columns: [
-          { width: 'auto', text: `Hand ${index + 1}`, style: 'pairTitle' },
+          { width: 'auto', text: this.i18n.t('pdf.hand', { number: index + 1 }), style: 'pairTitle' },
           {
             width: '*',
-            text: [
-              { text: 'Dealer: ', style: 'handMeta' },
-              { text: this.prettyPlayer(pair.dealer), style: 'handMeta' },
-              { text: '   Vul: ', style: 'handMeta' },
-              { text: pair.vulnerability, style: 'handMeta' },
-            ],
+            text: this.handMeta(pair),
             margin: [40, 0, 0, 0],
             noWrap: true,
           },
@@ -338,8 +340,8 @@ export class HandGenerationPdfService {
           widths: ['*', '*'],
           body: [
             [
-              { stack: [{ text: 'West', style: 'columnTitle' }, westLine], margin: [0, 0, 8, 0] },
-              { stack: [{ text: 'East', style: 'columnTitle' }, eastLine], margin: [8, 0, 0, 0] },
+              { stack: [{ text: this.prettyPlayer('WEST'), style: 'columnTitle' }, westLine], margin: [0, 0, 8, 0] },
+              { stack: [{ text: this.prettyPlayer('EAST'), style: 'columnTitle' }, eastLine], margin: [8, 0, 0, 0] },
             ],
           ],
         },
@@ -349,7 +351,7 @@ export class HandGenerationPdfService {
 
     if (contractRows.length > 0) {
       stackItems.push(
-        { text: 'Contract results', style: 'columnTitle', margin: [0, 6, 0, 2] },
+        { text: this.i18n.t('pdf.contractResults'), style: 'columnTitle', margin: [0, 6, 0, 2] },
         ...contractRows,
       );
     }
@@ -425,7 +427,7 @@ export class HandGenerationPdfService {
         return { svg: this.suitSvg('C'), fit: [10, 10], margin: [0, 1, 0, 0] };
       case 'NOTRUMP':
       default:
-        return { text: 'NT' };
+        return { text: this.i18n.t('denominationsShort.NOTRUMP') };
     }
   }
 }

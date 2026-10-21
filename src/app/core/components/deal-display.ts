@@ -6,12 +6,15 @@ import {HandEvaluationService} from '../services/hand-evaluation.service';
 import {catchError, firstValueFrom, forkJoin, of} from 'rxjs';
 import {Player} from '../models/players';
 import {CardCode} from '../models/cards';
+import {UpperCasePipe} from '@angular/common';
+import {TranslocoPipe} from '@jsverse/transloco';
+import {I18nService} from '../i18n/i18n.service';
 
 type HandValuesByPlayer = Partial<Record<Player, number | null>>;
 
 @Component({
   selector: 'app-deal-display',
-  standalone: true,
+  imports: [TranslocoPipe, UpperCasePipe],
   templateUrl: './deal-display.html',
   styleUrl: './deal-display.scss',
 })
@@ -21,11 +24,12 @@ export class DealDisplayComponent {
   readonly displayTitle = input<string | null>(null);
 
   private readonly handEvaluationService = inject(HandEvaluationService);
+  private readonly i18n = inject(I18nService);
 
   protected readonly handValues = signal<HandValuesByPlayer>({});
 
   protected readonly title = computed(() =>
-    this.displayTitle() ?? (this.showEastWest() ? 'Deal (N/E/S/W)' : 'Deal (North / South)'),
+    this.displayTitle() ?? this.i18n.t(this.showEastWest() ? 'dealDisplay.titleAll' : 'dealDisplay.titleNorthSouth'),
   );
 
   protected readonly northHand = computed(() => cardsToSuitLines(this.deal().hands.NORTH));

@@ -1,0 +1,319 @@
+{
+  "app": {
+    "brand": "Bridge Tools",
+    "openMenu": "Navigationsmenü öffnen",
+    "mainMenu": "Hauptmenü",
+    "footerCredits": "Die Single-Dummy-Analyse verwendet die DDS-Bibliothek von Bo Haglund / Soren Hein:"
+  },
+  "language": {
+    "change": "Sprache ändern"
+  },
+  "nav": {
+    "analyzer": "Analyse",
+    "handGeneration": "Hände generieren",
+    "contact": "Kontakt & Impressum",
+    "privacy": "Datenschutz",
+    "links": "Links",
+    "faq": "FAQ",
+    "about": "Über",
+    "groupTools": "Werkzeuge",
+    "groupMore": "Mehr"
+  },
+  "titles": {
+    "analyzer": "Bridge-Handanalyse",
+    "handGeneration": "Handgenerierung",
+    "contact": "Kontakt & Impressum",
+    "privacy": "Datenschutzerklärung",
+    "links": "Links",
+    "faq": "Häufig gestellte Fragen",
+    "about": "Über diese Anwendung"
+  },
+  "common": {
+    "error": "Fehler:",
+    "min": "Min",
+    "max": "Max",
+    "remove": "Entfernen",
+    "cancel": "Abbrechen",
+    "continue": "Weiter"
+  },
+  "players": {
+    "NORTH": "Nord",
+    "EAST": "Ost",
+    "SOUTH": "Süd",
+    "WEST": "West"
+  },
+  "denominations": {
+    "SPADES": "Pik",
+    "HEARTS": "Coeur",
+    "DIAMONDS": "Karo",
+    "CLUBS": "Treff",
+    "NOTRUMP": "SA"
+  },
+  "denominationsShort": {
+    "NOTRUMP": "SA"
+  },
+  "vulnerability": {
+    "NONE": "Keiner",
+    "NS": "NS",
+    "EW": "OW",
+    "BOTH": "Alle"
+  },
+  "evaluators": {
+    "standard": "Standard",
+    "kaplanRubens": "Kaplan-Rubens",
+    "bergen": "Bergen"
+  },
+  "about": {
+    "title": "Über diese Anwendung",
+    "p1": "Sie fragen sich vielleicht, wie diese Anwendung funktioniert – wie berechnet sie die Single-Dummy-Ergebnisse?",
+    "p2": "Die Single-Dummy-Analyse verwendet die Double-Dummy-Analyse der Bridge-Bibliothek DDS.",
+    "p3": "Ist <code>n</code> die gewählte Anzahl an Stichproben, erzeugt die Bibliothek <code>n</code> Verteilungen, die die angegebenen Hände von Alleinspieler und Dummy vervollständigen, und berechnet dann für jede Verteilung die Anzahl der Stiche, die der Alleinspieler in der gewählten Denomination (Trumpffarbe oder Sans Atout) erzielen kann.",
+    "p4": "Je größer die Stichprobe, desto genauer das Ergebnis – aber desto länger dauert die Berechnung. Zum Schutz der Anwendung (und des Servers) ist die Stichprobengröße auf 2000 begrenzt.",
+    "p5": "Die Ergebnisse werden anschließend gemittelt, um die Wahrscheinlichkeit abzuschätzen, mit der der Alleinspieler eine bestimmte Anzahl an Stichen erzielt.",
+    "p6": "Möchte man zum Beispiel wissen, mit welcher Wahrscheinlichkeit der Alleinspieler mit einer gegebenen Hand und einem gegebenen Dummy 6 Stiche macht, erzeugt die Anwendung <code>n</code> Verteilungen, die die angegebenen Hände von Alleinspieler und Dummy vervollständigen, und berechnet für jede Verteilung die Anzahl der Stiche, die der Alleinspieler in der gewählten Denomination (Trumpffarbe oder Sans Atout) erzielen kann. Die Ergebnisse werden anschließend gemittelt, um die Wahrscheinlichkeit für 6 Stiche abzuschätzen.",
+    "p7": "Die Berechnung geht in jeder Verteilung vom bestmöglichen Ausspiel und vom erfolgreichsten möglichen Spiel des Alleinspielers aus.",
+    "p8": "Das entspricht natürlich nicht dem echten Leben, liefert aber eine nützliche Schätzung der Wahrscheinlichkeit, mit der der Alleinspieler eine bestimmte Anzahl an Stichen erzielt.",
+    "p9": "Künftige Versionen könnten den Algorithmus verbessern, zum Beispiel durch realistischere Annahmen über Ausspiel und Spielweise.",
+    "p10": "Über Feedback und Vorschläge freue ich mich!"
+  },
+  "faq": {
+    "title": "Häufig gestellte Fragen (FAQ)",
+    "slow": {
+      "q": "Warum ist die Analyse so langsam?",
+      "a": "Das Programm läuft auf einem gemeinsam genutzten virtuellen Server mit begrenztem Arbeitsspeicher und begrenzter CPU. Ein größerer Server würde die Leistung verbessern, wäre für mich aber ziemlich teuer."
+    },
+    "contribute": {
+      "q": "Wie kann ich mitwirken?",
+      "a": "Die Anwendung ist Open Source und auf <a href=\"https://github.com/james-mcdonald/bridge-hand-analysis\" target=\"_blank\">GitHub</a> verfügbar. Wenn Sie Vorschläge oder Verbesserungen haben, eröffnen Sie gerne ein Issue oder einen Pull Request."
+    },
+    "technical": {
+      "q": "Wie ist die Anwendung technisch aufgebaut?",
+      "a": "Die Anwendung ist mit Angular und TypeScript gebaut. Das Backend-API ist in Java mit Spring Boot geschrieben und bindet die native C++-Bibliothek über JNA ein. Das Frontend wird von einem statischen Dateiserver ausgeliefert, das Backend-API läuft auf einem gemeinsam genutzten virtuellen Server."
+    },
+    "decimals": {
+      "q": "Was bedeuten die Dezimalzahlen hinter den Spielerbezeichnungen?",
+      "a": "Die Dezimalzahlen zeigen die Handbewertung nach dem Kaplan-Rubens-Algorithmus. Siehe <a href=\"http://www.rpbridge.net/8j19.htm\" target=\"_blank\">Richard Pavlicek.</a>"
+    },
+    "planned": {
+      "q": "Welche Funktionen sind für diese Seite geplant?",
+      "a": "Als nächste Funktion plane ich ein Werkzeug zur Handgenerierung, mit dem sich Hände für das Reiztraining mit dem Partner erzeugen lassen."
+    },
+    "generation": {
+      "q": "Wie funktioniert die Handgenerierung?",
+      "a1": "Für die Handgenerierung können Sie Parameter (Farblängen, Punktbewertung) für die West- und die Ost-Hand festlegen und angeben, wie viele Handpaare erzeugt werden sollen. Außerdem können Sie bis zu 4 Kontrakte bewerten lassen. Vorsicht! Das ist extrem rechenintensiv – schon 2 Kontrakte können für 10 Hände eine Minute oder länger dauern, mehr Kontrakte dauern deutlich länger. Nach der Generierung können Sie die Hände einfach als getrennte PDF-Dateien exportieren (falls angegeben, inklusive einer eigenen Datei mit den Kontraktergebnissen).",
+      "a2": "Sie können jetzt auch erweiterte logische UND/ODER-Bedingungen für Farblängen angeben, zum Beispiel, dass eine Hand 5–6 Pik oder Coeur und 5–6 Karo oder Treff haben muss. In Kombination mit Kontraktvorschlägen kann die Generierung sehr langsam werden!"
+    },
+    "suitQuality": {
+      "q": "Was hat es mit der Farbqualität bei der Handgenerierung auf sich?",
+      "a": "Wenn Sie eine Farbe mit einer Mindestlänge von 5 angeben, können Sie zusätzlich die erforderliche Mindestqualität der Farbe festlegen, z. B. KDx. Sie können bis zu 3 Karten wählen: Wählen Sie nur K, passt jede Farbe mit Kxxxx. Wählen Sie KD, passt KDxxx. Wählen Sie KB10, passt KB10xx."
+    },
+    "suitQualityRanking": {
+      "q": "Verstehe. Wie wird entschieden, welche Farbqualität besser ist?",
+      "a": "Das Programm nimmt an, dass der Dummy xxx hält, und ordnet die Farben nach der erwarteten Anzahl an Stichen. Zum Beispiel bringt A109xx gegenüber xxx im Schnitt 2,80 Stiche, DB10xx dagegen 2,86 Stiche – DB10xx ist also besser."
+    }
+  },
+  "links": {
+    "title": "Links",
+    "intro": "Einige Bridge-Seiten, die ich persönlich nützlich und interessant finde",
+    "germanLeague": "Deutscher Bridge-Verband e.V.",
+    "kaplanRubens": "Erklärung des Kaplan-Rubens-Bewertungsalgorithmus (englisch)",
+    "bergen": "Erklärung des Bergen-Bewertungsalgorithmus (englisch)"
+  },
+  "contact": {
+    "title": "Kontakt & Impressum",
+    "email": "E-Mail:",
+    "sendEmail": "E-Mail senden",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "emailHint": "Wenn beim Klick auf die E-Mail-Adresse nichts passiert, ist in Ihrem Browser vermutlich kein E-Mail-Programm eingerichtet. Verwenden Sie dann „Kopieren“.",
+    "linkedIn": "LinkedIn:",
+    "profile": "Profil"
+  },
+  "analyzer": {
+    "title": "Bridge-Handanalyse",
+    "intro": "Laden Sie eine PBN-Datei hoch, prüfen Sie die 4 Hände, wählen Sie Kontrakt und Alleinspieler und starten Sie dann die Single-Dummy-Analyse.",
+    "step1": "1) Verteilung wählen",
+    "fileTooltip": "PBN-Datei zur Analyse auswählen",
+    "chooseFile": "PBN-Datei wählen",
+    "noFileChosen": "Keine Datei ausgewählt",
+    "pickNorthSouth": "Karten für Nord / Süd wählen",
+    "selectedFile": "Ausgewählt:",
+    "usingManualHands": "Es werden die manuell gewählten Nord/Süd-Hände verwendet.",
+    "step2": "2) Eine Verteilung für die Analyse wählen",
+    "selectedDeal": "— ausgewählt: {{ label }}",
+    "chooseDealHint": "Blättern Sie durch die importierten Verteilungen und wählen Sie genau eine zur Analyse aus.",
+    "useThisDeal": "Diese Verteilung analysieren",
+    "board": "Board {{ board }}",
+    "deal": "Verteilung {{ number }}",
+    "dealTitle": "{{ label }} (N/O/S/W)",
+    "step3": "3) Kontrakt und Analyseparameter wählen",
+    "strain": "Denomination",
+    "level": "Stufe",
+    "declarer": "Alleinspieler",
+    "dummy": "Dummy",
+    "dummyHint": "Der Dummy ist immer der Partner des Alleinspielers.",
+    "samples": "Stichproben",
+    "samplesTooltip": "Anzahl der Stichproben für die Analyse. Je höher die Zahl, desto genauer das Ergebnis, aber desto länger dauert es. Maximal 2000",
+    "constraintsTitle": "Handbedingungen (optional)",
+    "constraintsHint": "Beschreiben Sie, was Sie über die anderen Hände wissen, z. B. aus der Reizung. Hände mit Bedingungen werden zufällig so verteilt, dass jede Stichprobe passt; ihre Karten in der Verteilung (falls vorhanden) werden ignoriert. Die Gegenspieler werden immer zufällig verteilt, mit oder ohne Bedingungen.",
+    "constrain": "Bedingungen für {{ name }}",
+    "constrainDummyWithCards": "Bedingungen für {{ name }} (Dummy) statt seiner Karten verwenden",
+    "constrainDummyNoCards": "Bedingungen für {{ name }} (Dummy) — es wurden keine Karten gewählt",
+    "pointCount": "Punktzählung",
+    "pointCountHint": "Wird für die FP-Bereiche der Bedingungen verwendet.",
+    "analyze": "Analysieren",
+    "running": "Läuft…",
+    "analyzing": "Analyse läuft… das kann 5–30 Sekunden dauern.",
+    "analyzingWithConstraints": "Analyse läuft… das kann 5–30 Sekunden dauern, mit Handbedingungen auch länger.",
+    "results": "Ergebnisse",
+    "sampleShortfall": "Nur {{ found }} von {{ requested }} angeforderten Verteilungen, die den Handbedingungen entsprechen, konnten erzeugt werden. Die Ergebnisse sind daher ungenauer. Lockerere Bedingungen helfen.",
+    "samplesUsedTooltip": "Anzahl der in der Analyse verwendeten Stichproben",
+    "successes": "Erfüllt",
+    "successesTooltip": "Wie oft der Kontrakt erfüllt wurde",
+    "successProbability": "Erfolgswahrscheinlichkeit",
+    "successProbabilityTooltip": "Erfolgswahrscheinlichkeit laut Analyse",
+    "confidence": "95-%-Konfidenzintervall",
+    "confidenceTooltip": "Bereich, in dem die tatsächliche Erfolgswahrscheinlichkeit mit 95 % Sicherheit liegt",
+    "histogram": "Stichverteilung",
+    "noHistogram": "Keine Histogrammdaten erhalten.",
+    "tricks": "Stiche",
+    "tricksTooltip": "Wie oft eine bestimmte Anzahl an Stichen erzielt wurde",
+    "count": "Anzahl",
+    "percent": "Prozent",
+    "errors": {
+      "readFile": "Die Datei konnte nicht gelesen werden.",
+      "parsePbn": "Die PBN-Datei konnte nicht verarbeitet werden.",
+      "invalidEvaluator": "Ungültige Bewertungsmethode „{{ value }}“.",
+      "invalidDeclarer": "Ungültiger Alleinspieler „{{ value }}“. Erlaubt sind: {{ allowed }}.",
+      "invalidStrain": "Ungültige Denomination „{{ value }}“. Erlaubt sind: {{ allowed }}.",
+      "invalidLevel": "Ungültige Stufe „{{ value }}“. Erlaubt sind 1 bis 7.",
+      "samplesInteger": "Die Anzahl der Stichproben muss eine ganze Zahl sein.",
+      "samplesPositive": "Die Anzahl der Stichproben muss positiv sein.",
+      "samplesMax": "Die Anzahl der Stichproben darf höchstens 2000 betragen.",
+      "noDeal": "Bitte laden Sie zuerst eine PBN-Datei hoch.",
+      "declarerNoCards": "Alleinspieler {{ name }} hat keine Karten. Wählen Sie einen Alleinspieler, dessen Hand bekannt ist.",
+      "requestFailed": "Die Anfrage ist fehlgeschlagen."
+    }
+  },
+  "dealDisplay": {
+    "titleAll": "Verteilung (N/O/S/W)",
+    "titleNorthSouth": "Verteilung (Nord / Süd)",
+    "dealer": "Teiler: {{ dealer }}",
+    "dealerUnknown": "Teiler: (nicht angegeben)"
+  },
+  "handPicker": {
+    "title": "Karten für Nord / Süd wählen",
+    "northByConstraints": "Nord stattdessen mit Bedingungen beschreiben",
+    "clear": "{{ seat }} leeren",
+    "needsOne": "{{ seat }} braucht noch 1 Karte.",
+    "needsOther": "{{ seat }} braucht noch {{ count }} Karten.",
+    "ready": "Auswahl ist gültig. Sie können fortfahren."
+  },
+  "handGeneration": {
+    "title": "Handgenerierung",
+    "intro": "Erzeugen Sie ein oder mehrere West/Ost-Handpaare anhand von Punkt- und Farblängenbedingungen. Für jede Hand können Sie die minimale und maximale Kartenanzahl jeder Farbe sowie den Bereich der Figurenpunkte (FP) festlegen.",
+    "numberOfPairs": "Anzahl Handpaare",
+    "numberOfPairsTooltip": "Standard und Empfehlung sind 10 Handpaare",
+    "evaluator": "Handbewertung",
+    "evaluatorTooltip": "Sie können die Handbewertung nach Bedarf anpassen. Standard ist „Standard“, die übliche 4-3-2-1-Punktzählung",
+    "randomize": "Hände zufällig tauschen",
+    "randomizeTooltip": "Vertauscht nach der Generierung für jedes Handpaar zufällig die West- und die Ost-Hand.",
+    "includeNorth": "Nord-Hand festlegen",
+    "includeNorthTooltip": "Bedingungen für Nord hinzufügen, zum Beispiel eine Gegnerhand mit 6 Pik und 5–8 Punkten.",
+    "generate": "Generieren",
+    "generating": "Wird generiert…",
+    "northDescription": "Beschreibung Nord",
+    "northDescriptionTooltip": "Kurze Beschreibung von Nord für die Ost/West-PDF-Exporte. Die Übersicht ergänzt die Nord-Bedingung automatisch.",
+    "contractsTitle": "Kontraktvorschläge (optional)",
+    "contractsHint": "Fügen Sie bis zu 4 Kontrakte hinzu, um die Erfolgswahrscheinlichkeit zu schätzen. Das verlangsamt die Generierung, besonders bei erweiterten Farblängenbedingungen.",
+    "level": "Stufe",
+    "denomination": "Denomination",
+    "select": "Auswählen",
+    "addContract": "Kontrakt hinzufügen",
+    "addContractTooltip": "Geben Sie hier den zu bewertenden Kontrakt an, zum Beispiel 4 Pik. Sie können bis zu 4 Kontrakte angeben.",
+    "exportWest": "West als PDF",
+    "exportWestTooltip": "Nur die West-Hand als PDF exportieren",
+    "exportEast": "Ost als PDF",
+    "exportEastTooltip": "Nur die Ost-Hand als PDF exportieren",
+    "exportBoth": "Beide als PDF",
+    "exportBothTooltip": "West- und Ost-Hände als PDFs exportieren. Wenn Sie Kontrakte zur Bewertung angegeben haben, wird zusätzlich ein PDF mit den Ergebnissen exportiert.",
+    "exportPbn": "Als PBN exportieren",
+    "exportPbnTooltip": "Beide Hände als PBN-Datei exportieren, die sich in viele andere Bridge-Programme importieren lässt",
+    "generatedHands": "Generierte Hände",
+    "pairCountOne": "{{ count }} Handpaar",
+    "pairCountOther": "{{ count }} Handpaare",
+    "north": {
+      "overview": "Bedingung Nord: {{ condition }}",
+      "overviewWithText": "Bedingung Nord: {{ condition }}; {{ text }}",
+      "points": "{{ range }} FP",
+      "advanced": "{{ range }} FP, erweiterte Farbbedingungen",
+      "suitS": "{{ range }} Pik",
+      "suitH": "{{ range }} Coeur",
+      "suitD": "{{ range }} Karo",
+      "suitC": "{{ range }} Treff"
+    },
+    "errors": {
+      "generate": "Die Hände konnten nicht generiert werden.",
+      "exportPbn": "Der PBN-Export ist fehlgeschlagen."
+    }
+  },
+  "handParameters": {
+    "modeLabel": "Bedingungsmodus {{ title }}",
+    "basic": "Einfach",
+    "advanced": "Erweitert",
+    "advancedTooltip": "Im erweiterten Modus lassen sich komplexe Farblängenbedingungen angeben (für Experten)",
+    "minHcp": "Min. FP",
+    "maxHcp": "Max. FP",
+    "suitQuality": "Farbqualität",
+    "suitQualityTooltip": "Wenn Sie Farben mit einer Mindestlänge von 5 angegeben haben, können Sie die erforderliche Mindestqualität der Farbe festlegen.",
+    "suitQualityHint": "Optional. Wählen Sie bis zu 3 Kartenwerte für Farben mit einer Mindestlänge von 5 Karten.",
+    "suitQualityFor": "Farbqualität {{ suit }}",
+    "suitQualityEmpty": "Setzen Sie die Mindestlänge einer Farbe auf 5 oder mehr Karten, um Anforderungen an die Farbqualität hinzuzufügen."
+  },
+  "queryBuilder": {
+    "hint": "Verschachtelte Farblängenbedingungen mit UND-/ODER-Gruppen erstellen.",
+    "require": "Erfordert",
+    "and": "UND",
+    "or": "ODER",
+    "addRule": "Regel hinzufügen",
+    "addGroup": "Gruppe hinzufügen",
+    "removeGroup": "Gruppe entfernen",
+    "empty": "Noch keine Bedingungen. Fügen Sie eine Regel oder Gruppe hinzu.",
+    "suit": "Farbe"
+  },
+  "generatedHands": {
+    "hand": "Hand {{ number }}",
+    "dealerVulnerable": "Teiler: {{ dealer }}, Gefahr: {{ vulnerability }}",
+    "contractResults": "Kontraktergebnisse"
+  },
+  "pdf": {
+    "overviewTitle": "Handübersicht",
+    "practiceTitle": "Übungshände {{ player }}",
+    "batch": "Serie {{ batchId }}",
+    "hand": "Hand {{ number }}",
+    "dealer": "Teiler: ",
+    "vulnerable": "Gefahr: ",
+    "contractResults": "Kontraktergebnisse"
+  },
+  "singleDummy": {
+    "errors": {
+      "noMatchingDeals": "Es wurden keine Verteilungen gefunden, die den Handbedingungen entsprechen. Die Bedingungen sind möglicherweise zu streng oder passen nicht zu den bekannten Händen.",
+      "invalidRequest": "Ungültige Analyseanfrage.",
+      "invalidRequestDetail": "Ungültige Analyseanfrage: {{ detail }}",
+      "failed": "Die Single-Dummy-Analyse ist fehlgeschlagen."
+    }
+  },
+  "handEvaluation": {
+    "errors": {
+      "failed": "Die Handbewertung ist fehlgeschlagen."
+    }
+  },
+  "pbnExport": {
+    "errors": {
+      "duplicateCards": "PBN-Export nicht möglich: Die generierte Hand enthält doppelte Karten.",
+      "tooManyCards": "PBN-Export nicht möglich: {{ player }} hat mehr als 13 Karten.",
+      "notEnoughCards": "PBN-Export nicht möglich: Es sind nicht genug Karten übrig, um die Verteilung zu vervollständigen.",
+      "incompleteDeal": "PBN-Export nicht möglich: Die vervollständigte Verteilung enthält keine 52 verschiedenen Karten."
+    }
+  }
+}

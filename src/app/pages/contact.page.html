@@ -1,27 +1,27 @@
 <section class="panel">
-  <h1>Contact &amp; Legal</h1>
+  <h1>{{ 'contact.title' | transloco }}</h1>
 
   <p>
     <strong>{{ fullName }}</strong>
   </p>
 
   <p>
-    Email:
-    <a href="#" (click)="onEmailClick($event)" aria-label="Send email">
+    {{ 'contact.email' | transloco }}
+    <a href="#" (click)="onEmailClick($event)" [attr.aria-label]="'contact.sendEmail' | transloco">
       <code>{{ emailText() }}</code>
     </a>
-    <button class="inline-gap-left" type="button" (click)="copyEmailToClipboard()">Copy</button>
+    <button class="inline-gap-left" type="button" (click)="copyEmailToClipboard()">{{ 'contact.copy' | transloco }}</button>
     @if (copied) {
-      <span class="muted small">Copied</span>
+      <span class="muted small">{{ 'contact.copied' | transloco }}</span>
     }
   </p>
 
   <p class="muted small">
-    If clicking the email does nothing, your browser may not have an email app configured. Use “Copy” instead.
+    {{ 'contact.emailHint' | transloco }}
   </p>
 
   <p>
-    LinkedIn:
-    <a [href]="linkedInUrl" target="_blank" rel="noopener noreferrer">Profile</a>
+    {{ 'contact.linkedIn' | transloco }}
+    <a [href]="linkedInUrl" target="_blank" rel="noopener noreferrer">{{ 'contact.profile' | transloco }}</a>
   </p>
 </section>

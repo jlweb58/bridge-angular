@@ -1,4 +1,6 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { I18nService } from '../i18n/i18n.service';
 import { MatButton } from '@angular/material/button';
 import { MatDialogActions, MatDialogClose, MatDialogContent, MatDialogRef, MatDialogTitle } from '@angular/material/dialog';
 import { MatButtonToggle, MatButtonToggleGroup } from '@angular/material/button-toggle';
@@ -33,9 +35,11 @@ type PickerSeat = 'NORTH' | 'SOUTH';
     MatCardTitle,
     MatCardContent,
     MatCheckbox,
+    TranslocoPipe,
   ],
 })
 export class HandPickerDialog {
+  private readonly i18n = inject(I18nService);
 
   protected readonly activeSeat = signal<PickerSeat>('NORTH');
   protected readonly north = signal<CardCode[]>([]);
@@ -59,9 +63,9 @@ export class HandPickerDialog {
   );
 
   protected readonly helpText = computed(() => {
-    if (!this.northByConstraints() && this.northCount() !== 13) return `North needs ${13 - this.northCount()} more card(s).`;
-    if (this.southCount() !== 13) return `South needs ${13 - this.southCount()} more card(s).`;
-    return 'Selection is legal. Ready to continue.';
+    if (!this.northByConstraints() && this.northCount() !== 13) return this.missingCardsText('NORTH', 13 - this.northCount());
+    if (this.southCount() !== 13) return this.missingCardsText('SOUTH', 13 - this.southCount());
+    return this.i18n.t('handPicker.ready');
   });
 
   protected cardsForSuit(suit: SuitChar): CardCode[] {
@@ -134,6 +138,11 @@ export class HandPickerDialog {
       north: this.sorted(this.north()),
       south: this.sorted(this.south()),
     });
+  }
+
+  private missingCardsText(seat: PickerSeat, count: number): string {
+    const key = count === 1 ? 'handPicker.needsOne' : 'handPicker.needsOther';
+    return this.i18n.t(key, { seat: this.i18n.t(`players.${seat}`), count });
   }
 
   private countOf(seat: PickerSeat): number {

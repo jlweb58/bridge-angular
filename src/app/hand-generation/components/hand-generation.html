@@ -1,10 +1,8 @@
 <div class="hand-generation">
   <header class="page-header">
-    <h1>Hand Generation</h1>
+    <h1>{{ 'handGeneration.title' | transloco }}</h1>
     <p class="subtitle">
-      Generate one or more West/East hand pairs using point and suit-length constraints.
-      For each hand you can specify the minimum and maximum number of cards in each suit,
-      as well as the range of high-card points.
+      {{ 'handGeneration.intro' | transloco }}
     </p>
   </header>
 
@@ -12,22 +10,22 @@
     <div class="grid generation-controls">
       <div class="card generation-row">
         <label class="field hands-count-field">
-          <span>Number of hand pairs</span>
+          <span>{{ 'handGeneration.numberOfPairs' | transloco }}</span>
           <input
             type="number"
             min="1"
             [ngModel]="numberOfHands()"
             (ngModelChange)="numberOfHands.set($event)"
-            matTooltip="The default and recommended number of hand pairs is 10"
+            [matTooltip]="'handGeneration.numberOfPairsTooltip' | transloco"
           />
         </label>
 
         <label class="field evaluator-field">
-          <span>Hand evaluator</span>
+          <span>{{ 'handGeneration.evaluator' | transloco }}</span>
           <select [ngModel]="selectedEvaluator()" (ngModelChange)="selectedEvaluator.set($event)"
-                  matTooltip="You can customize the hand evaluator to suit your needs. The default evaluator is 'Standard' which is the typical 4-3-2-1 point count">
+                  [matTooltip]="'handGeneration.evaluatorTooltip' | transloco">
             @for (option of evaluatorOptions; track option.value) {
-              <option [value]="option.value">{{ option.label }}</option>
+              <option [value]="option.value">{{ option.label | transloco }}</option>
             }
           </select>
         </label>
@@ -35,26 +33,26 @@
         <div class="generation-checkboxes">
           <label
             class="checkbox-field randomize-hands-field"
-            matTooltip="Randomly swaps the West and East hands for each generated hand pair after generation."
+            [matTooltip]="'handGeneration.randomizeTooltip' | transloco"
           >
             <input
               type="checkbox"
               [ngModel]="randomizeHands()"
               (ngModelChange)="randomizeHands.set($event)"
             />
-            <span>Randomize Hands</span>
+            <span>{{ 'handGeneration.randomize' | transloco }}</span>
           </label>
 
           <label
             class="checkbox-field include-north-field"
-            matTooltip="Add constraints for North, for example an opponent hand with 6 spades and 5-8 points."
+            [matTooltip]="'handGeneration.includeNorthTooltip' | transloco"
           >
             <input
               type="checkbox"
               [ngModel]="includeNorthHand()"
               (ngModelChange)="includeNorthHand.set($event)"
             />
-            <span>Specify North hand</span>
+            <span>{{ 'handGeneration.includeNorth' | transloco }}</span>
           </label>
         </div>
 
@@ -62,10 +60,10 @@
           <button type="button" class="primary generate-btn" (click)="generate()" [disabled]="isLoading()">
             @if (isLoading()) {
               <span class="btn-spinner" aria-hidden="true"></span>
-              <span>Generating…</span>
+              <span>{{ 'handGeneration.generating' | transloco }}</span>
               <span class="elapsed-time">{{ elapsedSeconds() }}s</span>
             } @else {
-              <span>Generate</span>
+              <span>{{ 'handGeneration.generate' | transloco }}</span>
             }
           </button>
         </div>
@@ -74,29 +72,28 @@
       @if (includeNorthHand()) {
         <div class="card north-description-row">
           <label class="field north-description-field">
-            <span>North description</span>
+            <span>{{ 'handGeneration.northDescription' | transloco }}</span>
             <input
               type="text"
               [ngModel]="northShortDescription()"
               (ngModelChange)="northShortDescription.set($event)"
-              matTooltip="Short North description used on the East/West PDF exports. The overview adds the North condition automatically."
+              [matTooltip]="'handGeneration.northDescriptionTooltip' | transloco"
             />
           </label>
         </div>
       }
 
       <div class="card">
-        <h2>Contract suggestions (optional)</h2>
+        <h2>{{ 'handGeneration.contractsTitle' | transloco }}</h2>
         <p class="contract-hint">
-          Add up to 4 contracts to estimate success probability. Enabling this will make generation slower,
-          especially if you specify advanced suit-length constraints.
+          {{ 'handGeneration.contractsHint' | transloco }}
         </p>
 
         <div class="contract-grid">
           @for (row of contractSuggestions(); track $index) {
             <div class="contract-row">
               <label class="field inline">
-                <span>Level</span>
+                <span>{{ 'handGeneration.level' | transloco }}</span>
                 <input
                   type="number"
                   min="1"
@@ -107,14 +104,14 @@
               </label>
 
               <label class="field inline">
-                <span>Denomination</span>
+                <span>{{ 'handGeneration.denomination' | transloco }}</span>
                 <select
                   [ngModel]="row.denomination"
                   (ngModelChange)="setContractDenomination($index, $event)"
                 >
-                  <option value="">Select</option>
+                  <option value="">{{ 'handGeneration.select' | transloco }}</option>
                   @for (denomination of denominationOptions; track denomination) {
-                    <option [value]="denomination">{{ denomination }}</option>
+                    <option [value]="denomination">{{ 'denominations.' + denomination | transloco }}</option>
                   }
                 </select>
               </label>
@@ -124,9 +121,9 @@
                 class="secondary"
                 (click)="handleContractSuggestionAction($index)"
                 [disabled]="!row.added && !isContractSuggestionComplete(row)"
-                matTooltip="Specify the contract for evaluation here, for example 4 SPADES. You can specify up to 4 contracts."
+                [matTooltip]="'handGeneration.addContractTooltip' | transloco"
               >
-                {{ row.added ? 'Remove' : 'Add Contract' }}
+                {{ (row.added ? 'common.remove' : 'handGeneration.addContract') | transloco }}
               </button>
             </div>
           }
@@ -137,7 +134,7 @@
       <div class="grid grid-2 player-constraints-grid">
         <app-player-hand-parameters
           player="WEST"
-          title="West"
+          [title]="'players.WEST' | transloco"
           [mode]="westMode()"
           [minPoints]="westMinPoints()"
           [maxPoints]="westMaxPoints()"
@@ -164,7 +161,7 @@
 
         <app-player-hand-parameters
           player="EAST"
-          title="East"
+          [title]="'players.EAST' | transloco"
           [mode]="eastMode()"
           [minPoints]="eastMinPoints()"
           [maxPoints]="eastMaxPoints()"
@@ -193,7 +190,7 @@
         <div class="north-constraints-row">
           <app-player-hand-parameters
             player="NORTH"
-            title="North"
+            [title]="'players.NORTH' | transloco"
             [mode]="northMode()"
             [minPoints]="northMinPoints()"
             [maxPoints]="northMaxPoints()"
@@ -222,20 +219,20 @@
 
       <div class="export-actions">
         <button type="button" class="secondary" (click)="exportWest()" [disabled]="results().length === 0 || isExporting()"
-                matTooltip="Export only the West hand as a PDF">
-          Export West PDF
+                [matTooltip]="'handGeneration.exportWestTooltip' | transloco">
+          {{ 'handGeneration.exportWest' | transloco }}
         </button>
         <button type="button" class="secondary" (click)="exportEast()" [disabled]="results().length === 0 || isExporting()"
-                matTooltip="Export only the East hand as a PDF">
-          Export East PDF
+                [matTooltip]="'handGeneration.exportEastTooltip' | transloco">
+          {{ 'handGeneration.exportEast' | transloco }}
         </button>
         <button type="button" class="secondary" (click)="exportBoth()" [disabled]="results().length === 0 || isExporting()"
-                matTooltip="Export both West and East hands as PDFs. If you specified contracts to evaluate, an extra PDF with the results will be exported.">
-          Export Both PDFs
+                [matTooltip]="'handGeneration.exportBothTooltip' | transloco">
+          {{ 'handGeneration.exportBoth' | transloco }}
         </button>
         <button type="button" class="secondary" (click)="exportPbn()" [disabled]="results().length === 0 || isExporting()"
-                matTooltip="Export both hands as a PBN file, which can be imported into many other bridge applications">
-          Export as PBN
+                [matTooltip]="'handGeneration.exportPbnTooltip' | transloco">
+          {{ 'handGeneration.exportPbn' | transloco }}
         </button>
       </div>
       @if (error()) {
@@ -247,8 +244,8 @@
   @if (results().length > 0) {
     <section class="results">
       <div class="results-header">
-        <h2>Generated hands</h2>
-        <p>{{ results().length }} hand pair@if(results().length > 1){s}</p>
+        <h2>{{ 'handGeneration.generatedHands' | transloco }}</h2>
+        <p>{{ (results().length === 1 ? 'handGeneration.pairCountOne' : 'handGeneration.pairCountOther') | transloco: { count: results().length } }}</p>
       </div>
 
       <app-generated-hands-view [hands]="results()" />

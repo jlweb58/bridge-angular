@@ -7,13 +7,14 @@ import {LinksPage} from './pages/links.page';
 import {FaqPage} from './pages/faq.page';
 import {HandGeneration} from './hand-generation/components/hand-generation';
 
+// Titles are translation keys, resolved by TranslatedTitleStrategy.
 export const routes: Routes = [
-  { path: '', component: AnalyzerPage, title: 'Bridge Hand Analysis' },
-  { path: 'hand-generation', component: HandGeneration, title: 'Hand Generation' },
-  { path: 'contact', component: ContactPage, title: 'Contact &amp; Legal' },
-  { path: 'privacy', component: PrivacyPage, title: 'Data Privacy Statement' },
-  { path: 'links', component: LinksPage, title: 'Links' },
-  { path: 'faq', component: FaqPage, title: 'Frequently Asked Questions' },
-  { path: 'about', component: AboutPage, title: 'About' },
+  { path: '', component: AnalyzerPage, title: 'titles.analyzer' },
+  { path: 'hand-generation', component: HandGeneration, title: 'titles.handGeneration' },
+  { path: 'contact', component: ContactPage, title: 'titles.contact' },
+  { path: 'privacy', component: PrivacyPage, title: 'titles.privacy' },
+  { path: 'links', component: LinksPage, title: 'titles.links' },
+  { path: 'faq', component: FaqPage, title: 'titles.faq' },
+  { path: 'about', component: AboutPage, title: 'titles.about' },
   { path: '**', redirectTo: '' },
 ];

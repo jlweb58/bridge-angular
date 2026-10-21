@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { PlayerHandParametersComponent } from './player-hand-parameters';
+import { provideTranslocoForTests } from '../../../core/i18n/transloco-testing';
 
 describe('PlayerHandParameters', () => {
   let component: PlayerHandParametersComponent;
@@ -7,7 +8,8 @@ describe('PlayerHandParameters', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PlayerHandParametersComponent]
+      imports: [PlayerHandParametersComponent],
+      providers: [provideTranslocoForTests()],
     })
     .compileComponents();
 

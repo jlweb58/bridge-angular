@@ -1,9 +1,11 @@
-import {Component} from '@angular/core';
+import {ChangeDetectionStrategy, Component} from '@angular/core';
+import {TranslocoPipe} from '@jsverse/transloco';
 
 @Component(
   {
     selector: 'app-links-page',
-    standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [TranslocoPipe],
     templateUrl: './links.page.html',
     styleUrl: './links.page.scss',
   }

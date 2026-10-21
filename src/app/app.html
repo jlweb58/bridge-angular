@@ -4,54 +4,56 @@
       mat-button
       class="mobile-menu-trigger"
       [matMenuTriggerFor]="mobileMenu"
-      aria-label="Open navigation menu">
+      [attr.aria-label]="'app.openMenu' | transloco">
       <mat-icon aria-hidden="true">menu</mat-icon>
     </button>
 
-    <span class="brand">Bridge Tools</span>
+    <span class="brand">{{ 'app.brand' | transloco }}</span>
 
     <span class="spacer"></span>
 
-    <nav class="desktop-menu" aria-label="Main menu">
-      <a class="menu-link" mat-button routerLink="/" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">Analyzer</a>
-      <a class="menu-link" mat-button routerLink="/hand-generation" routerLinkActive="active-link">Generate Hands</a>
-      <a class="menu-link" mat-button routerLink="/contact" routerLinkActive="active-link">Contact &amp; Legal</a>
-      <a class="menu-link" mat-button routerLink="/privacy" routerLinkActive="active-link">Privacy</a>
-      <a class="menu-link" mat-button routerLink="/links" routerLinkActive="active-link">Links</a>
-      <a class="menu-link" mat-button routerLink="/faq" routerLinkActive="active-link">FAQ</a>
-      <a class="menu-link" mat-button routerLink="/about" routerLinkActive="active-link">About</a>
+    <nav class="desktop-menu" [attr.aria-label]="'app.mainMenu' | transloco">
+      <a class="menu-link" mat-button routerLink="/" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">{{ 'nav.analyzer' | transloco }}</a>
+      <a class="menu-link" mat-button routerLink="/hand-generation" routerLinkActive="active-link">{{ 'nav.handGeneration' | transloco }}</a>
+      <a class="menu-link" mat-button routerLink="/contact" routerLinkActive="active-link">{{ 'nav.contact' | transloco }}</a>
+      <a class="menu-link" mat-button routerLink="/privacy" routerLinkActive="active-link">{{ 'nav.privacy' | transloco }}</a>
+      <a class="menu-link" mat-button routerLink="/links" routerLinkActive="active-link">{{ 'nav.links' | transloco }}</a>
+      <a class="menu-link" mat-button routerLink="/faq" routerLinkActive="active-link">{{ 'nav.faq' | transloco }}</a>
+      <a class="menu-link" mat-button routerLink="/about" routerLinkActive="active-link">{{ 'nav.about' | transloco }}</a>
     </nav>
+
+    <app-language-switcher />
   </mat-toolbar>
 
   <mat-menu #mobileMenu="matMenu">
     <div class="menu-group">
-      <div class="menu-group-title">Tools</div>
+      <div class="menu-group-title">{{ 'nav.groupTools' | transloco }}</div>
       <a mat-menu-item routerLink="/" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">
-        Analyzer
+        {{ 'nav.analyzer' | transloco }}
       </a>
       <a mat-menu-item routerLink="/hand-generation" routerLinkActive="active-link">
-        Generate Hands
+        {{ 'nav.handGeneration' | transloco }}
       </a>
     </div>
 
     <mat-divider></mat-divider>
 
     <div class="menu-group">
-      <div class="menu-group-title">More</div>
+      <div class="menu-group-title">{{ 'nav.groupMore' | transloco }}</div>
       <a mat-menu-item routerLink="/faq" routerLinkActive="active-link">
-        FAQ
+        {{ 'nav.faq' | transloco }}
       </a>
       <a mat-menu-item routerLink="/about" routerLinkActive="active-link">
-        About
+        {{ 'nav.about' | transloco }}
       </a>
       <a mat-menu-item routerLink="/links" routerLinkActive="active-link">
-        Links
+        {{ 'nav.links' | transloco }}
       </a>
       <a mat-menu-item routerLink="/privacy" routerLinkActive="active-link">
-        Privacy
+        {{ 'nav.privacy' | transloco }}
       </a>
       <a mat-menu-item routerLink="/contact" routerLinkActive="active-link">
-        Contact &amp; Legal
+        {{ 'nav.contact' | transloco }}
       </a>
     </div>
   </mat-menu>
@@ -63,7 +65,7 @@
       <footer class="footer" role="contentinfo">
         <div class="footer-inner">
           <div class="footer-credits">
-            Single-dummy analysis powered by the DDS library by Bo Haglund / Soren Hein:
+            {{ 'app.footerCredits' | transloco }}
             <a href="https://github.com/dds-bridge/dds/" target="_blank" rel="noopener noreferrer">github.com/dds-bridge/dds</a>
           </div>
         </div>
