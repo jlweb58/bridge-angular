@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { App } from './app';
 import { provideTranslocoForTests } from './core/i18n/transloco-testing';
 
@@ -6,7 +7,7 @@ describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideTranslocoForTests()],
+      providers: [provideRouter([]), provideTranslocoForTests()],
     }).compileComponents();
   });
 
@@ -16,10 +17,11 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render title', async () => {
+  it('should render brand', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, bridge-angular');
+    // The testing Transloco setup renders translation keys as-is.
+    expect(compiled.querySelector('.brand')?.textContent).toContain('app.brand');
   });
 });
