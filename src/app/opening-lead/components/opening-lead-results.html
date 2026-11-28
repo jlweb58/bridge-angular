@@ -1,0 +1,91 @@
+<div class="summary">
+  <div class="summary-item">
+    <div class="summary-label">{{ 'openingLead.contract' | transloco }}</div>
+    <div class="summary-value">
+      <span aria-hidden="true">
+        {{ contract().level }}<span [class.red-suit]="contract().red">{{ contract().strainKey ? (contract().strainKey! | transloco) : contract().symbol }}</span>
+        {{ 'players.' + response().declarer | transloco }}
+      </span>
+      <span class="visually-hidden">
+        {{ 'openingLead.contractBy' | transloco: {
+          level: contract().level,
+          strain: ('denominations.' + contract().denomination | transloco),
+          declarer: ('players.' + response().declarer | transloco)
+        } }}
+      </span>
+    </div>
+  </div>
+  <div class="summary-item">
+    <div class="summary-label">{{ 'openingLead.leader' | transloco }}</div>
+    <div class="summary-value">{{ 'players.' + response().leader | transloco }}</div>
+  </div>
+  <div class="summary-item">
+    <div class="summary-label">{{ 'openingLead.samplesUsed' | transloco }}</div>
+    <div class="summary-value">{{ response().samples }}</div>
+  </div>
+  <div class="summary-item">
+    <div class="summary-label">{{ 'openingLead.tricksToSet' | transloco }}</div>
+    <div class="summary-value">{{ view().setTricks }}</div>
+  </div>
+</div>
+
+@if (sampleShortfall(); as shortfall) {
+  <div class="warning" role="status">
+    {{ 'openingLead.sampleShortfall' | transloco: shortfall }}
+  </div>
+}
+
+<table class="leads-table">
+  <caption>{{ 'openingLead.tableCaption' | transloco: { samples: response().samples } }}</caption>
+  <thead>
+    <tr>
+      <th scope="col">{{ 'openingLead.lead' | transloco }}</th>
+      <th scope="col">{{ 'openingLead.averageTricks' | transloco }}</th>
+      <th scope="col">{{ 'openingLead.setPercentage' | transloco }}</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (row of view().rows; track row.card) {
+      <tr>
+        <th scope="row" class="lead-card">
+          <app-card-label [card]="row.card" />
+        </th>
+        <td>
+          <div class="metric">
+            <span class="value">{{ row.averageTricks | fixedNumber: 2 }}</span>
+            <div class="track" aria-hidden="true">
+              <div class="bar" [style.width.%]="row.tricksBar"></div>
+              <div class="marker" [style.left.%]="view().setTricksMarker"></div>
+            </div>
+            @if (row.bestTricks) {
+              <span class="best">
+                <mat-icon aria-hidden="true" class="best-icon">star</mat-icon>
+                {{ 'openingLead.best' | transloco }}
+              </span>
+            }
+          </div>
+        </td>
+        <td>
+          <div class="metric">
+            <span class="value">{{ row.setPercentage | fixedNumber: 1 }}%</span>
+            <div class="track" aria-hidden="true">
+              <div class="bar" [style.width.%]="row.setBar"></div>
+            </div>
+            @if (row.bestSet) {
+              <span class="best">
+                <mat-icon aria-hidden="true" class="best-icon">star</mat-icon>
+                {{ 'openingLead.best' | transloco }}
+              </span>
+            }
+          </div>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
+
+<p class="legend">
+  <span class="legend-marker" aria-hidden="true"></span>
+  {{ 'openingLead.markerLegend' | transloco: { tricks: view().setTricks, max: view().tricksScaleMax } }}
+</p>
+<p class="hint">{{ 'openingLead.resultsHint' | transloco }}</p>

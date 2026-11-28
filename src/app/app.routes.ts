@@ -11,6 +11,11 @@ import {HandGeneration} from './hand-generation/components/hand-generation';
 export const routes: Routes = [
   { path: '', component: AnalyzerPage, title: 'titles.analyzer' },
   { path: 'hand-generation', component: HandGeneration, title: 'titles.handGeneration' },
+  {
+    path: 'leads',
+    loadComponent: () => import('./opening-lead/components/opening-lead').then((m) => m.OpeningLead),
+    title: 'titles.openingLead',
+  },
   { path: 'contact', component: ContactPage, title: 'titles.contact' },
   { path: 'privacy', component: PrivacyPage, title: 'titles.privacy' },
   { path: 'links', component: LinksPage, title: 'titles.links' },

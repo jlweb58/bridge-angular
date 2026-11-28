@@ -4,7 +4,7 @@ import {SingleDummyService} from '../core/services/single-dummy.service';
 
 import type {Deal} from '../core/models/deal';
 import type {Player} from '../core/models/players';
-import {PLAYERS} from '../core/models/players';
+import {PARTNER, PLAYERS} from '../core/models/players';
 
 import type {Denomination, Level} from '../core/models/contracts';
 import {DENOMINATIONS, LEVELS} from '../core/models/contracts';
@@ -41,13 +41,6 @@ const SAMPLES_ERROR_KEYS = [
   'analyzer.errors.samplesPositive',
   'analyzer.errors.samplesMax',
 ];
-
-const PARTNER: Record<Player, Player> = {
-  NORTH: 'SOUTH',
-  SOUTH: 'NORTH',
-  EAST: 'WEST',
-  WEST: 'EAST',
-};
 
 type DealSource = 'PBN' | 'MANUAL_NS';
 

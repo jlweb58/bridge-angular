@@ -1,0 +1,175 @@
+<h1 class="page-title">{{ 'openingLead.title' | transloco }}</h1>
+
+<p class="intro">{{ 'openingLead.intro' | transloco }}</p>
+
+<mat-card class="panel-card">
+  <mat-card-header>
+    <mat-card-title>{{ 'openingLead.step1' | transloco }}</mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    <div class="form">
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'analyzer.level' | transloco }}</mat-label>
+        <mat-select [value]="level()" (selectionChange)="setLevel($event.value)">
+          @for (l of levels; track l) {
+            <mat-option [value]="l">{{ l }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'analyzer.strain' | transloco }}</mat-label>
+        <mat-select [value]="denomination()" (selectionChange)="setDenomination($event.value)">
+          @for (d of denominations; track d) {
+            <mat-option [value]="d">{{ 'denominations.' + d | transloco }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'analyzer.declarer' | transloco }}</mat-label>
+        <mat-select [value]="declarer()" (selectionChange)="setDeclarer($event.value)">
+          @for (p of players; track p) {
+            <mat-option [value]="p">{{ 'players.' + p | transloco }}</mat-option>
+          }
+        </mat-select>
+        <mat-hint>{{ 'openingLead.leaderHint' | transloco: { leader: ('players.' + leader() | transloco) } }}</mat-hint>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'analyzer.samples' | transloco }}</mat-label>
+        <input
+          matInput
+          type="number"
+          min="1"
+          [max]="maxSamples"
+          step="1"
+          [value]="samples()"
+          [attr.aria-invalid]="!samplesValid()"
+          (input)="setSamplesFromInput($any($event.target).value)"
+        />
+        <mat-hint [class.invalid]="!samplesValid()">
+          {{ (samplesValid() ? 'openingLead.samplesHint' : 'openingLead.errors.samples') | transloco: { max: maxSamples } }}
+        </mat-hint>
+      </mat-form-field>
+    </div>
+  </mat-card-content>
+</mat-card>
+
+<mat-card class="panel-card">
+  <mat-card-header>
+    <mat-card-title>{{ 'openingLead.step2' | transloco: { leader: ('players.' + leader() | transloco) } }}</mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    <app-card-picker
+      [label]="'openingLead.handLabel' | transloco"
+      [selected]="hand()"
+      (selectedChange)="setHand($event)"
+    />
+  </mat-card-content>
+</mat-card>
+
+<mat-card class="panel-card">
+  <mat-card-header>
+    <mat-card-title>{{ 'openingLead.step3' | transloco: { max: maxLeads } }}</mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    @if (handComplete()) {
+      <p class="hint">{{ 'openingLead.leadsHint' | transloco: { max: maxLeads } }}</p>
+      <app-card-picker
+        [label]="'openingLead.leadsLabel' | transloco"
+        [available]="hand()"
+        [max]="maxLeads"
+        [(selected)]="leads"
+      />
+    } @else {
+      <p class="hint">{{ 'openingLead.needHand' | transloco }}</p>
+    }
+  </mat-card-content>
+</mat-card>
+
+<mat-card class="panel-card">
+  <mat-card-header>
+    <mat-card-title>{{ 'openingLead.step4' | transloco }}</mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    <p class="hint">{{ 'openingLead.constraintsHint' | transloco }}</p>
+
+    <div class="constraint-toggles">
+      @for (s of hiddenSeats(); track s.player) {
+        <mat-checkbox
+          [checked]="constraintEnabled()[s.player]"
+          (change)="setConstraintEnabled(s.player, $event.checked)"
+        >
+          {{ 'openingLead.constrain.' + s.seat | transloco: { name: ('players.' + s.player | transloco) } }}
+        </mat-checkbox>
+      }
+    </div>
+
+    @if (constrainedSeats().length > 0) {
+      <div class="constraint-editors">
+        @for (s of constrainedSeats(); track s.player) {
+          <app-hand-constraint-editor
+            [player]="s.player"
+            [title]="'openingLead.seatTitle.' + s.seat | transloco: { name: ('players.' + s.player | transloco) }"
+            [state]="constraintStates()[s.player]"
+            (stateChange)="setConstraintState(s.player, $event)"
+          />
+        }
+      </div>
+
+      <mat-form-field appearance="outline" class="evaluator-field">
+        <mat-label>{{ 'analyzer.pointCount' | transloco }}</mat-label>
+        <mat-select [value]="evaluator()" (selectionChange)="setEvaluator($event.value)">
+          @for (o of evaluatorOptions; track o.value) {
+            <mat-option [value]="o.value">{{ o.label | transloco }}</mat-option>
+          }
+        </mat-select>
+        <mat-hint>{{ 'analyzer.pointCountHint' | transloco }}</mat-hint>
+      </mat-form-field>
+    }
+
+    <div class="actions">
+      <button
+        mat-raised-button
+        color="primary"
+        type="button"
+        (click)="simulate()"
+        [disabled]="!canSimulate()"
+        [attr.aria-describedby]="blockingReason() ? 'simulate-blocked' : null"
+      >
+        @if (loading()) {
+          <mat-progress-spinner diameter="18" mode="indeterminate" aria-hidden="true" />
+        }
+        <span>{{ (loading() ? 'openingLead.running' : 'openingLead.simulate') | transloco }}</span>
+      </button>
+
+      @if (loading()) {
+        <span class="hint" role="status" aria-live="polite">
+          {{ 'openingLead.simulating' | transloco: { leads: leads().length } }}
+        </span>
+      } @else if (blockingReason(); as reason) {
+        <span id="simulate-blocked" class="hint">{{ reason | transloco: { max: maxSamples } }}</span>
+      }
+    </div>
+  </mat-card-content>
+</mat-card>
+
+@if (error()) {
+  <div class="error" role="alert">
+    <strong>{{ 'common.error' | transloco }}</strong> {{ error() }}
+  </div>
+}
+
+@if (response(); as resp) {
+  <mat-card class="panel-card">
+    <mat-card-header>
+      <mat-card-title>
+        <h2 id="lead-results-title" class="results-title" tabindex="-1">{{ 'openingLead.results' | transloco }}</h2>
+      </mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <app-opening-lead-results [response]="resp" [requestedSamples]="lastRequest()?.samples ?? resp.samples" />
+    </mat-card-content>
+  </mat-card>
+}

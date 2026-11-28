@@ -17,7 +17,8 @@
     "faq": "FAQ",
     "about": "About",
     "groupTools": "Tools",
-    "groupMore": "More"
+    "groupMore": "More",
+    "openingLead": "Leads"
   },
   "titles": {
     "analyzer": "Bridge Hand Analysis",
@@ -26,7 +27,8 @@
     "privacy": "Data Privacy Statement",
     "links": "Links",
     "faq": "Frequently Asked Questions",
-    "about": "About"
+    "about": "About",
+    "openingLead": "Opening Lead Simulator"
   },
   "common": {
     "error": "Error:",
@@ -314,6 +316,79 @@
       "tooManyCards": "Cannot export PBN because {{ player }} has more than 13 cards.",
       "notEnoughCards": "Cannot export PBN because there are not enough remaining cards to complete the deal.",
       "incompleteDeal": "Cannot export PBN because the completed deal does not contain 52 unique cards."
+    }
+  },
+  "ranks": {
+    "A": "Ace",
+    "K": "King",
+    "Q": "Queen",
+    "J": "Jack",
+    "T": "10",
+    "9": "9",
+    "8": "8",
+    "7": "7",
+    "6": "6",
+    "5": "5",
+    "4": "4",
+    "3": "3",
+    "2": "2"
+  },
+  "cards": {
+    "name": "{{ rank }} of {{ suit }}"
+  },
+  "cardPicker": {
+    "selected": "{{ count }} of {{ max }} selected",
+    "clear": "Clear",
+    "void": "—"
+  },
+  "openingLead": {
+    "title": "Opening Lead Simulator",
+    "intro": "Enter your hand and the contract, describe what you know about the other hands, and pick up to 6 candidate leads. Each lead is played against the same randomly dealt hands and solved double dummy.",
+    "step1": "1) Contract",
+    "leaderHint": "You are on lead: {{ leader }}",
+    "samplesHint": "Number of simulated deals (max. {{ max }}).",
+    "step2": "2) Your hand ({{ leader }})",
+    "handLabel": "Your hand",
+    "step3": "3) Candidate leads (up to {{ max }})",
+    "leadsHint": "Select the cards you are considering leading (1 to {{ max }}). More leads take longer to compute.",
+    "leadsLabel": "Candidate leads",
+    "step4": "4) Other hands (optional)",
+    "constraintsHint": "Describe what you know from the bidding, e.g. declarer's point range and shape. Unconstrained hands are dealt completely at random.",
+    "constrain": {
+      "partner": "Constrain {{ name }} (partner)",
+      "dummy": "Constrain {{ name }} (dummy)",
+      "declarer": "Constrain {{ name }} (declarer)"
+    },
+    "seatTitle": {
+      "partner": "{{ name }} (partner)",
+      "dummy": "{{ name }} (dummy)",
+      "declarer": "{{ name }} (declarer)"
+    },
+    "simulate": "Simulate leads",
+    "running": "Running…",
+    "simulating": "Simulating {{ leads }} lead(s)… this can take 10–60 seconds, or longer with hand constraints.",
+    "needHand": "Select all 13 cards of your hand first.",
+    "needLead": "Select at least one candidate lead.",
+    "results": "Results",
+    "contract": "Contract",
+    "contractBy": "{{ level }} {{ strain }} by {{ declarer }}",
+    "leader": "Opening leader",
+    "samplesUsed": "Deals simulated",
+    "tricksToSet": "Defensive tricks needed to set",
+    "sampleShortfall": "Only {{ found }} of {{ requested }} requested deals matching the hand constraints could be generated, so the results are less precise. Loosening the constraints helps.",
+    "tableCaption": "Leads ordered by average defensive tricks, over {{ samples }} deals.",
+    "lead": "Lead",
+    "averageTricks": "Avg. defenders' tricks",
+    "setPercentage": "Contract set",
+    "best": "Best",
+    "markerLegend": "Dashed line: tricks needed to set the contract ({{ tricks }}). The tricks bars run from 0 to {{ max }}.",
+    "resultsHint": "Double-dummy results assume perfect play by everyone after the opening lead, so they are a guide rather than a guarantee.",
+    "errors": {
+      "samples": "Samples must be a whole number between 1 and {{ max }}.",
+      "noMatchingDeals": "No deals matching the hand constraints could be found. The constraints may be too restrictive or incompatible with your hand.",
+      "invalidRequest": "Invalid opening lead request.",
+      "invalidRequestDetail": "Invalid opening lead request: {{ detail }}",
+      "failed": "Opening lead simulation failed."
     }
   }
 }

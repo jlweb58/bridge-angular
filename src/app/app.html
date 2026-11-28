@@ -15,6 +15,7 @@
     <nav class="desktop-menu" [attr.aria-label]="'app.mainMenu' | transloco">
       <a class="menu-link" mat-button routerLink="/" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">{{ 'nav.analyzer' | transloco }}</a>
       <a class="menu-link" mat-button routerLink="/hand-generation" routerLinkActive="active-link">{{ 'nav.handGeneration' | transloco }}</a>
+      <a class="menu-link" mat-button routerLink="/leads" routerLinkActive="active-link">{{ 'nav.openingLead' | transloco }}</a>
       <a class="menu-link" mat-button routerLink="/contact" routerLinkActive="active-link">{{ 'nav.contact' | transloco }}</a>
       <a class="menu-link" mat-button routerLink="/privacy" routerLinkActive="active-link">{{ 'nav.privacy' | transloco }}</a>
       <a class="menu-link" mat-button routerLink="/links" routerLinkActive="active-link">{{ 'nav.links' | transloco }}</a>
@@ -33,6 +34,9 @@
       </a>
       <a mat-menu-item routerLink="/hand-generation" routerLinkActive="active-link">
         {{ 'nav.handGeneration' | transloco }}
+      </a>
+      <a mat-menu-item routerLink="/leads" routerLinkActive="active-link">
+        {{ 'nav.openingLead' | transloco }}
       </a>
     </div>
 

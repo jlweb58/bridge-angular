@@ -17,7 +17,8 @@
     "faq": "FAQ",
     "about": "Über",
     "groupTools": "Werkzeuge",
-    "groupMore": "Mehr"
+    "groupMore": "Mehr",
+    "openingLead": "Ausspiele"
   },
   "titles": {
     "analyzer": "Bridge-Handanalyse",
@@ -26,7 +27,8 @@
     "privacy": "Datenschutzerklärung",
     "links": "Links",
     "faq": "Häufig gestellte Fragen",
-    "about": "Über diese Anwendung"
+    "about": "Über diese Anwendung",
+    "openingLead": "Ausspiel-Simulator"
   },
   "common": {
     "error": "Fehler:",
@@ -314,6 +316,79 @@
       "tooManyCards": "PBN-Export nicht möglich: {{ player }} hat mehr als 13 Karten.",
       "notEnoughCards": "PBN-Export nicht möglich: Es sind nicht genug Karten übrig, um die Verteilung zu vervollständigen.",
       "incompleteDeal": "PBN-Export nicht möglich: Die vervollständigte Verteilung enthält keine 52 verschiedenen Karten."
+    }
+  },
+  "ranks": {
+    "A": "Ass",
+    "K": "König",
+    "Q": "Dame",
+    "J": "Bube",
+    "T": "10",
+    "9": "9",
+    "8": "8",
+    "7": "7",
+    "6": "6",
+    "5": "5",
+    "4": "4",
+    "3": "3",
+    "2": "2"
+  },
+  "cards": {
+    "name": "{{ suit }} {{ rank }}"
+  },
+  "cardPicker": {
+    "selected": "{{ count }} von {{ max }} ausgewählt",
+    "clear": "Leeren",
+    "void": "—"
+  },
+  "openingLead": {
+    "title": "Ausspiel-Simulator",
+    "intro": "Geben Sie Ihre Hand und den Kontrakt ein, beschreiben Sie, was Sie über die anderen Hände wissen, und wählen Sie bis zu 6 mögliche Ausspiele. Jedes Ausspiel wird gegen dieselben zufällig verteilten Hände gespielt und Double Dummy gelöst.",
+    "step1": "1) Kontrakt",
+    "leaderHint": "Sie spielen aus: {{ leader }}",
+    "samplesHint": "Anzahl der simulierten Verteilungen (max. {{ max }}).",
+    "step2": "2) Ihre Hand ({{ leader }})",
+    "handLabel": "Ihre Hand",
+    "step3": "3) Mögliche Ausspiele (bis zu {{ max }})",
+    "leadsHint": "Wählen Sie die Karten, die Sie ausspielen könnten (1 bis {{ max }}). Mehr Ausspiele dauern länger.",
+    "leadsLabel": "Mögliche Ausspiele",
+    "step4": "4) Andere Hände (optional)",
+    "constraintsHint": "Beschreiben Sie, was Sie aus der Reizung wissen, z. B. Punktebereich und Verteilung des Alleinspielers. Hände ohne Bedingungen werden völlig zufällig verteilt.",
+    "constrain": {
+      "partner": "Bedingungen für {{ name }} (Partner)",
+      "dummy": "Bedingungen für {{ name }} (Dummy)",
+      "declarer": "Bedingungen für {{ name }} (Alleinspieler)"
+    },
+    "seatTitle": {
+      "partner": "{{ name }} (Partner)",
+      "dummy": "{{ name }} (Dummy)",
+      "declarer": "{{ name }} (Alleinspieler)"
+    },
+    "simulate": "Ausspiele simulieren",
+    "running": "Läuft…",
+    "simulating": "{{ leads }} Ausspiel(e) werden simuliert… das kann 10–60 Sekunden dauern, mit Handbedingungen auch länger.",
+    "needHand": "Wählen Sie zuerst alle 13 Karten Ihrer Hand.",
+    "needLead": "Wählen Sie mindestens ein mögliches Ausspiel.",
+    "results": "Ergebnisse",
+    "contract": "Kontrakt",
+    "contractBy": "{{ level }} {{ strain }} von {{ declarer }}",
+    "leader": "Ausspieler",
+    "samplesUsed": "Simulierte Verteilungen",
+    "tricksToSet": "Gegenstiche zum Schlagen",
+    "sampleShortfall": "Nur {{ found }} von {{ requested }} angeforderten Verteilungen, die den Handbedingungen entsprechen, konnten erzeugt werden. Die Ergebnisse sind daher ungenauer. Lockerere Bedingungen helfen.",
+    "tableCaption": "Ausspiele sortiert nach durchschnittlichen Gegenstichen, über {{ samples }} Verteilungen.",
+    "lead": "Ausspiel",
+    "averageTricks": "Ø Stiche der Gegenspieler",
+    "setPercentage": "Kontrakt geschlagen",
+    "best": "Bestes",
+    "markerLegend": "Gestrichelte Linie: zum Schlagen des Kontrakts nötige Stiche ({{ tricks }}). Die Stichbalken reichen von 0 bis {{ max }}.",
+    "resultsHint": "Double-Dummy-Ergebnisse setzen nach dem Ausspiel perfektes Spiel aller Beteiligten voraus und sind daher eine Orientierung, keine Garantie.",
+    "errors": {
+      "samples": "Die Stichproben müssen eine ganze Zahl zwischen 1 und {{ max }} sein.",
+      "noMatchingDeals": "Es konnten keine Verteilungen gefunden werden, die den Handbedingungen entsprechen. Die Bedingungen sind möglicherweise zu streng oder passen nicht zu Ihrer Hand.",
+      "invalidRequest": "Ungültige Ausspiel-Anfrage.",
+      "invalidRequestDetail": "Ungültige Ausspiel-Anfrage: {{ detail }}",
+      "failed": "Die Ausspiel-Simulation ist fehlgeschlagen."
     }
   }
 }
