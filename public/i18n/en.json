@@ -201,7 +201,11 @@
     "titleAll": "Deal (N/E/S/W)",
     "titleNorthSouth": "Deal (North / South)",
     "dealer": "Dealer: {{ dealer }}",
-    "dealerUnknown": "Dealer: (not provided)"
+    "dealerUnknown": "Dealer: (not provided)",
+    "handLabel": "{{ seat }} hand",
+    "handMenu": "Hand options",
+    "handMenuHint": "Right-click, or press Shift+F10, for hand options.",
+    "sendToLeadSimulator": "Send to Lead Simulator"
   },
   "handPicker": {
     "title": "Pick North / South cards",

@@ -43,7 +43,7 @@
           type="number"
           min="1"
           [max]="maxSamples"
-          step="1"
+          step="100"
           [value]="samples()"
           [attr.aria-invalid]="!samplesValid()"
           (input)="setSamplesFromInput($any($event.target).value)"

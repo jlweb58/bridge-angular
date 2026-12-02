@@ -6,10 +6,10 @@ import type { HandConstraint, HandEvaluator } from '../../hand-generation/models
 /** The backend accepts at most this many candidate leads per request. */
 export const MAX_LEADS = 6;
 
-export const DEFAULT_SAMPLES = 500;
+export const DEFAULT_SAMPLES = 1000;
 
 /** The backend caps the samples at this value. */
-export const MAX_SAMPLES = 2000;
+export const MAX_SAMPLES = 5000;
 
 export interface OpeningLeadRequest {
   contract: SingleDummyContract;

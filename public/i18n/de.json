@@ -201,7 +201,11 @@
     "titleAll": "Verteilung (N/O/S/W)",
     "titleNorthSouth": "Verteilung (Nord / Süd)",
     "dealer": "Teiler: {{ dealer }}",
-    "dealerUnknown": "Teiler: (nicht angegeben)"
+    "dealerUnknown": "Teiler: (nicht angegeben)",
+    "handLabel": "Hand {{ seat }}",
+    "handMenu": "Optionen für die Hand",
+    "handMenuHint": "Rechtsklick oder Umschalt+F10 öffnet die Optionen für die Hand.",
+    "sendToLeadSimulator": "An Ausspiel-Simulator senden"
   },
   "handPicker": {
     "title": "Karten für Nord / Süd wählen",

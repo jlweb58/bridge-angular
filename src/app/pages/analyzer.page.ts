@@ -1,5 +1,7 @@
 import {Component, computed, DOCUMENT, inject, signal} from '@angular/core';
 import {MatTooltip} from '@angular/material/tooltip';
+import {Router} from '@angular/router';
+import {LeadSimulatorHandoff} from '../opening-lead/services/lead-simulator-handoff.service';
 import {SingleDummyService} from '../core/services/single-dummy.service';
 
 import type {Deal} from '../core/models/deal';
@@ -56,6 +58,8 @@ export class AnalyzerPage {
   private readonly i18n = inject(I18nService);
   private readonly document = inject(DOCUMENT);
   private readonly dialog = inject(MatDialog);
+  private readonly router = inject(Router);
+  private readonly leadSimulatorHandoff = inject(LeadSimulatorHandoff);
 
   // --- PBN / Deal ---
   protected readonly pbnFileName = signal<string | null>(null);
@@ -137,6 +141,18 @@ export class AnalyzerPage {
     this.response.set(null);
     this.request.set(null);
     this.error.set(null);
+  }
+
+  /** Opens the lead simulator with this hand as West's and the contract currently chosen here. */
+  protected sendToLeadSimulator(deal: Deal, player: Player): void {
+    const hand = deal.hands[player];
+    if (hand?.length !== 13) return;
+
+    this.leadSimulatorHandoff.send({
+      hand,
+      contract: { level: this.level(), denomination: this.denomination() },
+    });
+    void this.router.navigate(['/leads']);
   }
 
   protected openHandPickerDialog(): void {

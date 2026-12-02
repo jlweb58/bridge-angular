@@ -9,7 +9,7 @@ import { TranslocoPipe } from '@jsverse/transloco';
 
 import { CardPicker } from '../../core/components/card-picker';
 import { I18nService } from '../../core/i18n/i18n.service';
-import type { CardCode } from '../../core/models/cards';
+import { type CardCode, compareCardsBySuitThenRankDesc } from '../../core/models/cards';
 import { type Denomination, DENOMINATIONS, type Level, LEVELS } from '../../core/models/contracts';
 import { LEFT_HAND_OPPONENT, PARTNER, type Player, PLAYERS } from '../../core/models/players';
 import { HandConstraintEditorComponent } from '../../hand-generation/components/hand-constraint-editor/hand-constraint-editor';
@@ -27,6 +27,7 @@ import {
   type OpeningLeadRequest,
   type OpeningLeadResponse,
 } from '../models/opening-lead.models';
+import { LeadSimulatorHandoff } from '../services/lead-simulator-handoff.service';
 import { OpeningLeadService } from '../services/opening-lead.service';
 import { OpeningLeadResults } from './opening-lead-results';
 
@@ -62,6 +63,7 @@ export class OpeningLead {
   private readonly openingLeadService = inject(OpeningLeadService);
   private readonly i18n = inject(I18nService);
   private readonly document = inject(DOCUMENT);
+  private readonly handoff = inject(LeadSimulatorHandoff);
 
   protected readonly denominations = DENOMINATIONS;
   protected readonly levels = LEVELS;
@@ -122,6 +124,10 @@ export class OpeningLead {
     return null;
   });
 
+  constructor() {
+    this.applySeed();
+  }
+
   protected setHand(cards: CardCode[]): void {
     this.hand.set(cards);
     // leads must stay a subset of the hand
@@ -176,6 +182,20 @@ export class OpeningLead {
         this.loading.set(false);
       },
     });
+  }
+
+  /** Pre-fills the form with a hand (as West) and contract sent from another view. */
+  private applySeed(): void {
+    const seed = this.handoff.take();
+    if (!seed) return;
+
+    // West leads when South declares
+    this.declarer.set('SOUTH');
+    this.setHand([...seed.hand].sort(compareCardsBySuitThenRankDesc));
+    if (seed.contract) {
+      this.level.set(seed.contract.level);
+      this.denomination.set(seed.contract.denomination);
+    }
   }
 
   private buildRequest(): OpeningLeadRequest {

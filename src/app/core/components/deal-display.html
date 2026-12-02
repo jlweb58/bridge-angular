@@ -1,36 +1,39 @@
 <section class="panel-deal">
   <h2>{{ title() }}</h2>
 
+  <!-- Only shown to screen readers; describes how to open a hand's context menu. -->
+  <span class="visually-hidden" [id]="menuHintId">{{ 'dealDisplay.handMenuHint' | transloco }}</span>
+
   @if (showEastWest()) {
     <div class="table">
       <div class="cell corner"></div>
 
-      <div class="cell north">
-        <div class="seat">
-          <span class="seat-label">{{ 'players.NORTH' | transloco | uppercase }}</span>
-          <span class="points-label">{{ handValueLabel('NORTH') }}</span>
-        </div>
-        <div class="hand">
-          <div class="hand-line spade"><span class="suit">♠</span><span class="ranks">{{ northHand().S }}</span></div>
-          <div class="hand-line heart"><span class="suit">♥</span><span class="ranks">{{ northHand().H }}</span></div>
-          <div class="hand-line diamond"><span class="suit">♦</span><span class="ranks">{{ northHand().D }}</span></div>
-          <div class="hand-line club"><span class="suit">♣</span><span class="ranks">{{ northHand().C }}</span></div>
-        </div>
+      <div
+        class="cell north"
+        [attr.tabindex]="hasFullHand('NORTH') ? 0 : null"
+        role="group"
+        [attr.aria-label]="handLabel('NORTH')"
+        [attr.aria-describedby]="hasFullHand('NORTH') ? menuHintId : null"
+        [matContextMenuTriggerFor]="handMenu"
+        [matContextMenuTriggerData]="{ player: 'NORTH' }"
+        [matContextMenuTriggerDisabled]="!hasFullHand('NORTH')"
+      >
+        <ng-container *ngTemplateOutlet="handContent; context: { $implicit: 'NORTH' }" />
       </div>
 
       <div class="cell corner"></div>
 
-      <div class="cell west">
-        <div class="seat">
-          <span class="seat-label">{{ 'players.WEST' | transloco | uppercase }}</span>
-          <span class="points-label">{{ handValueLabel('WEST') }}</span>
-        </div>
-        <div class="hand">
-          <div class="hand-line spade"><span class="suit">♠</span><span class="ranks">{{ westHand().S }}</span></div>
-          <div class="hand-line heart"><span class="suit">♥</span><span class="ranks">{{ westHand().H }}</span></div>
-          <div class="hand-line diamond"><span class="suit">♦</span><span class="ranks">{{ westHand().D }}</span></div>
-          <div class="hand-line club"><span class="suit">♣</span><span class="ranks">{{ westHand().C }}</span></div>
-        </div>
+      <div
+        class="cell west"
+        [attr.tabindex]="hasFullHand('WEST') ? 0 : null"
+        role="group"
+        [attr.aria-label]="handLabel('WEST')"
+        [attr.aria-describedby]="hasFullHand('WEST') ? menuHintId : null"
+        [matContextMenuTriggerFor]="handMenu"
+        [matContextMenuTriggerData]="{ player: 'WEST' }"
+        [matContextMenuTriggerDisabled]="!hasFullHand('WEST')"
+      >
+        <ng-container *ngTemplateOutlet="handContent; context: { $implicit: 'WEST' }" />
       </div>
 
       <div class="cell center">
@@ -44,62 +47,85 @@
         </div>
       </div>
 
-      <div class="cell east">
-        <div class="seat">
-          <span class="seat-label">{{ 'players.EAST' | transloco | uppercase }}</span>
-          <span class="points-label">{{ handValueLabel('EAST') }}</span>
-        </div>
-        <div class="hand">
-          <div class="hand-line spade"><span class="suit">♠</span><span class="ranks">{{ eastHand().S }}</span></div>
-          <div class="hand-line heart"><span class="suit">♥</span><span class="ranks">{{ eastHand().H }}</span></div>
-          <div class="hand-line diamond"><span class="suit">♦</span><span class="ranks">{{ eastHand().D }}</span></div>
-          <div class="hand-line club"><span class="suit">♣</span><span class="ranks">{{ eastHand().C }}</span></div>
-        </div>
+      <div
+        class="cell east"
+        [attr.tabindex]="hasFullHand('EAST') ? 0 : null"
+        role="group"
+        [attr.aria-label]="handLabel('EAST')"
+        [attr.aria-describedby]="hasFullHand('EAST') ? menuHintId : null"
+        [matContextMenuTriggerFor]="handMenu"
+        [matContextMenuTriggerData]="{ player: 'EAST' }"
+        [matContextMenuTriggerDisabled]="!hasFullHand('EAST')"
+      >
+        <ng-container *ngTemplateOutlet="handContent; context: { $implicit: 'EAST' }" />
       </div>
 
       <div class="cell corner"></div>
 
-      <div class="cell south">
-        <div class="seat">
-          <span class="seat-label">{{ 'players.SOUTH' | transloco | uppercase }}</span>
-          <span class="points-label">{{ handValueLabel('SOUTH') }}</span>
-        </div>
-        <div class="hand">
-          <div class="hand-line spade"><span class="suit">♠</span><span class="ranks">{{ southHand().S }}</span></div>
-          <div class="hand-line heart"><span class="suit">♥</span><span class="ranks">{{ southHand().H }}</span></div>
-          <div class="hand-line diamond"><span class="suit">♦</span><span class="ranks">{{ southHand().D }}</span></div>
-          <div class="hand-line club"><span class="suit">♣</span><span class="ranks">{{ southHand().C }}</span></div>
-        </div>
+      <div
+        class="cell south"
+        [attr.tabindex]="hasFullHand('SOUTH') ? 0 : null"
+        role="group"
+        [attr.aria-label]="handLabel('SOUTH')"
+        [attr.aria-describedby]="hasFullHand('SOUTH') ? menuHintId : null"
+        [matContextMenuTriggerFor]="handMenu"
+        [matContextMenuTriggerData]="{ player: 'SOUTH' }"
+        [matContextMenuTriggerDisabled]="!hasFullHand('SOUTH')"
+      >
+        <ng-container *ngTemplateOutlet="handContent; context: { $implicit: 'SOUTH' }" />
       </div>
 
       <div class="cell corner"></div>
     </div>
   } @else {
     <div class="table table-ns-only">
-      <div class="cell north">
-        <div class="seat">
-          <span class="seat-label">{{ 'players.NORTH' | transloco | uppercase }}</span>
-          <span class="points-label">{{ handValueLabel('NORTH') }}</span>
-        </div>
-        <div class="hand">
-          <div class="hand-line spade"><span class="suit">♠</span><span class="ranks">{{ northHand().S }}</span></div>
-          <div class="hand-line heart"><span class="suit">♥</span><span class="ranks">{{ northHand().H }}</span></div>
-          <div class="hand-line diamond"><span class="suit">♦</span><span class="ranks">{{ northHand().D }}</span></div>
-          <div class="hand-line club"><span class="suit">♣</span><span class="ranks">{{ northHand().C }}</span></div>
-        </div>
+      <div
+        class="cell north"
+        [attr.tabindex]="hasFullHand('NORTH') ? 0 : null"
+        role="group"
+        [attr.aria-label]="handLabel('NORTH')"
+        [attr.aria-describedby]="hasFullHand('NORTH') ? menuHintId : null"
+        [matContextMenuTriggerFor]="handMenu"
+        [matContextMenuTriggerData]="{ player: 'NORTH' }"
+        [matContextMenuTriggerDisabled]="!hasFullHand('NORTH')"
+      >
+        <ng-container *ngTemplateOutlet="handContent; context: { $implicit: 'NORTH' }" />
       </div>
 
-      <div class="cell south">
-        <div class="seat">
-          <span class="seat-label">{{ 'players.SOUTH' | transloco | uppercase }}</span>
-          <span class="points-label">{{ handValueLabel('SOUTH') }}</span>
-        </div>        <div class="hand">
-          <div class="hand-line spade"><span class="suit">♠</span><span class="ranks">{{ southHand().S }}</span></div>
-          <div class="hand-line heart"><span class="suit">♥</span><span class="ranks">{{ southHand().H }}</span></div>
-          <div class="hand-line diamond"><span class="suit">♦</span><span class="ranks">{{ southHand().D }}</span></div>
-          <div class="hand-line club"><span class="suit">♣</span><span class="ranks">{{ southHand().C }}</span></div>
-        </div>
+      <div
+        class="cell south"
+        [attr.tabindex]="hasFullHand('SOUTH') ? 0 : null"
+        role="group"
+        [attr.aria-label]="handLabel('SOUTH')"
+        [attr.aria-describedby]="hasFullHand('SOUTH') ? menuHintId : null"
+        [matContextMenuTriggerFor]="handMenu"
+        [matContextMenuTriggerData]="{ player: 'SOUTH' }"
+        [matContextMenuTriggerDisabled]="!hasFullHand('SOUTH')"
+      >
+        <ng-container *ngTemplateOutlet="handContent; context: { $implicit: 'SOUTH' }" />
       </div>
     </div>
   }
 </section>
+
+<ng-template #handContent let-player>
+  @let lines = suitLines(player);
+  <div class="seat">
+    <span class="seat-label">{{ 'players.' + player | transloco | uppercase }}</span>
+    <span class="points-label">{{ handValueLabel(player) }}</span>
+  </div>
+  <div class="hand">
+    <div class="hand-line spade"><span class="suit">♠</span><span class="ranks">{{ lines.S }}</span></div>
+    <div class="hand-line heart"><span class="suit">♥</span><span class="ranks">{{ lines.H }}</span></div>
+    <div class="hand-line diamond"><span class="suit">♦</span><span class="ranks">{{ lines.D }}</span></div>
+    <div class="hand-line club"><span class="suit">♣</span><span class="ranks">{{ lines.C }}</span></div>
+  </div>
+</ng-template>
+
+<mat-menu #handMenu="matMenu" [aria-label]="'dealDisplay.handMenu' | transloco">
+  <ng-template matMenuContent let-player="player">
+    <button mat-menu-item type="button" (click)="sendToLeadSimulator.emit(player)">
+      {{ 'dealDisplay.sendToLeadSimulator' | transloco }}
+    </button>
+  </ng-template>
+</mat-menu>

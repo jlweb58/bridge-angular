@@ -1,20 +1,24 @@
-import {Component, computed, effect, inject, input, signal} from '@angular/core';
+import {ChangeDetectionStrategy, Component, computed, effect, inject, input, output, signal} from '@angular/core';
+import {MatContextMenuTrigger, MatMenu, MatMenuContent, MatMenuItem} from '@angular/material/menu';
 
 import type { Deal } from '../models/deal';
-import { cardsToSuitLines } from '../utils/cards-to-suit-lines';
+import { cardsToSuitLines, type SuitLines } from '../utils/cards-to-suit-lines';
 import {HandEvaluationService} from '../services/hand-evaluation.service';
 import {catchError, firstValueFrom, forkJoin, of} from 'rxjs';
-import {Player} from '../models/players';
+import {type Player, PLAYERS} from '../models/players';
 import {CardCode} from '../models/cards';
-import {UpperCasePipe} from '@angular/common';
+import {NgTemplateOutlet, UpperCasePipe} from '@angular/common';
 import {TranslocoPipe} from '@jsverse/transloco';
 import {I18nService} from '../i18n/i18n.service';
 
 type HandValuesByPlayer = Partial<Record<Player, number | null>>;
 
+let nextId = 0;
+
 @Component({
   selector: 'app-deal-display',
-  imports: [TranslocoPipe, UpperCasePipe],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [TranslocoPipe, UpperCasePipe, NgTemplateOutlet, MatMenu, MatMenuItem, MatMenuContent, MatContextMenuTrigger],
   templateUrl: './deal-display.html',
   styleUrl: './deal-display.scss',
 })
@@ -22,6 +26,9 @@ export class DealDisplayComponent {
   readonly deal = input.required<Deal>();
   readonly showEastWest = input(true);
   readonly displayTitle = input<string | null>(null);
+
+  /** Emitted when the user picks "Send to Lead Simulator" from a hand's context menu. */
+  readonly sendToLeadSimulator = output<Player>();
 
   private readonly handEvaluationService = inject(HandEvaluationService);
   private readonly i18n = inject(I18nService);
@@ -32,15 +39,29 @@ export class DealDisplayComponent {
     this.displayTitle() ?? this.i18n.t(this.showEastWest() ? 'dealDisplay.titleAll' : 'dealDisplay.titleNorthSouth'),
   );
 
-  protected readonly northHand = computed(() => cardsToSuitLines(this.deal().hands.NORTH));
-  protected readonly eastHand = computed(() => cardsToSuitLines(this.deal().hands.EAST));
-  protected readonly southHand = computed(() => cardsToSuitLines(this.deal().hands.SOUTH));
-  protected readonly westHand = computed(() => cardsToSuitLines(this.deal().hands.WEST));
+  protected readonly menuHintId = `deal-display-menu-hint-${nextId++}`;
+
+  protected readonly handLines = computed(() => {
+    const hands = this.deal().hands;
+    return Object.fromEntries(PLAYERS.map((p) => [p, cardsToSuitLines(hands[p])])) as Record<Player, SuitLines>;
+  });
 
   constructor() {
     effect(() => {
       void this.refreshHandValues(this.deal());
     });
+  }
+
+  protected suitLines(player: Player): SuitLines {
+    return this.handLines()[player];
+  }
+
+  protected hasFullHand(player: Player): boolean {
+    return this.deal().hands[player]?.length === 13;
+  }
+
+  protected handLabel(player: Player): string {
+    return this.i18n.t('dealDisplay.handLabel', { seat: this.i18n.t(`players.${player}`) });
   }
 
   protected handValueLabel(player: Player): string {
