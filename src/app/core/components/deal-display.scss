@@ -1,4 +1,7 @@
 .panel-deal {
+  /* contains the absolutely positioned .visually-hidden hint; without it the hint escapes
+     the analyzer's deal scroll pane and makes the overflow-hidden page card scrollable */
+  position: relative;
   margin: 16px 0;
   padding: 12px 14px;
   border: 1px solid #1f3b1f;
