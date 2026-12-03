@@ -144,6 +144,7 @@
     "step2": "2) Eine Verteilung für die Analyse wählen",
     "selectedDeal": "— ausgewählt: {{ label }}",
     "chooseDealHint": "Blättern Sie durch die importierten Verteilungen und wählen Sie genau eine zur Analyse aus.",
+    "leadSimulatorHint": "Tipp: ein Rechtsklick auf einer Hand schickt sie zum Ausspiel-Simulator.",
     "useThisDeal": "Diese Verteilung analysieren",
     "board": "Board {{ board }}",
     "deal": "Verteilung {{ number }}",

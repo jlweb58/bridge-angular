@@ -144,6 +144,7 @@
     "step2": "2) Choose one deal for analysis",
     "selectedDeal": "— selected: {{ label }}",
     "chooseDealHint": "Scroll through the imported deals and select exactly one deal to analyze.",
+    "leadSimulatorHint": "Tip: right-click on a hand to send it to the lead simulator.",
     "useThisDeal": "Use this deal for analysis",
     "board": "Board {{ board }}",
     "deal": "Deal {{ number }}",
