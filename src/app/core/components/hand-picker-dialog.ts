@@ -19,7 +19,6 @@ type PickerSeat = 'NORTH' | 'SOUTH';
 
 @Component({
   selector: 'app-hand-picker-dialog',
-  standalone: true,
   templateUrl: './hand-picker-dialog.html',
   styleUrl: './hand-picker-dialog.scss',
   imports: [
@@ -40,6 +39,7 @@ type PickerSeat = 'NORTH' | 'SOUTH';
 })
 export class HandPickerDialog {
   private readonly i18n = inject(I18nService);
+  private readonly dialogRef = inject(MatDialogRef<HandPickerDialog>);
 
   protected readonly activeSeat = signal<PickerSeat>('NORTH');
   protected readonly north = signal<CardCode[]>([]);
@@ -52,9 +52,6 @@ export class HandPickerDialog {
 
   protected readonly northCount = computed(() => this.north().length);
   protected readonly southCount = computed(() => this.south().length);
-
-  constructor(public dialogRef: MatDialogRef<HandPickerDialog>) {
-  }
 
   protected readonly isValid = computed(() =>
     this.northByConstraints()

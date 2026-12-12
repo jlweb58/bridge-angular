@@ -44,6 +44,10 @@
             {{ 'dealDisplay.dealerUnknown' | transloco }}
           }
           <br />
+          @if (deal().vulnerability) {
+            {{ 'dealDisplay.vulnerable' | transloco: { vulnerability: ('vulnerability.' + deal().vulnerability | transloco) } }}
+            }
+          <br />
         </div>
       </div>
 

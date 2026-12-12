@@ -2,7 +2,6 @@ import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
   name: 'percentValue',
-  standalone: true,
 })
 export class PercentValuePipe implements PipeTransform {
   transform(value: number | null | undefined, digits = 1): string {

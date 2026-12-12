@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { NgTemplateOutlet } from '@angular/common';
 import { Component, input, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslocoPipe } from '@jsverse/transloco';
@@ -16,8 +16,7 @@ import {
 
 @Component({
   selector: 'app-advanced-query-builder',
-  standalone: true,
-  imports: [CommonModule, FormsModule, TranslocoPipe],
+  imports: [NgTemplateOutlet, FormsModule, TranslocoPipe],
   templateUrl: './advanced-query-builder.html',
   styleUrl: './advanced-query-builder.scss',
 })

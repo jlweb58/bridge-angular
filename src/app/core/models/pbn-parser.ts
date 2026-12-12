@@ -1,6 +1,7 @@
 import type { Deal } from './deal';
 import type { Player } from './players';
 import type { CardCode } from './cards';
+import {Vulnerability} from './vulnerability';
 
 const PBN_TO_PLAYER: Record<'N' | 'E' | 'S' | 'W', Player> = {
   N: 'NORTH',
@@ -34,6 +35,20 @@ function parseBoardTagValue(pbnText: string): string | undefined {
   return m?.[1]?.trim() || undefined;
 }
 
+function parseVulnerabilityTagValue(pbnText: string): Vulnerability | undefined {
+  const m = pbnText.match(/\[Vulnerable\s+"([^"]+)"\]/i);
+  const raw = m?.[1]?.trim();
+  if (!raw) return undefined;
+
+  const upper = raw.toUpperCase();
+  if (upper === 'NONE' || upper === 'LOVE' || upper === '-') return 'NONE';
+  if (upper === 'ALL' || upper === 'BOTH') return 'BOTH';
+  if (upper === 'NS' || upper === 'N-S') return 'NS';
+  if (upper === 'EW' || upper === 'E-W') return 'EW';
+
+  return upper as Vulnerability;
+}
+
 function parseDealValueToDeal(dealValue: string, pbnText: string): Deal {
   const colonIdx = dealValue.indexOf(':');
   if (colonIdx < 0) throw new Error(`Invalid Deal value "${dealValue}". Expected like N:...`);
@@ -62,6 +77,7 @@ function parseDealValueToDeal(dealValue: string, pbnText: string): Deal {
   const deal: Deal = {
     board: parseBoardTagValue(pbnText),
     dealer: parseDealerTagValue(pbnText),
+    vulnerability: parseVulnerabilityTagValue(pbnText),
     first,
     hands: {
       [p1]: parsePbnHandToCardCodes(handTokens[0]),

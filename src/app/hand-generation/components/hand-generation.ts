@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatTooltip } from '@angular/material/tooltip';
@@ -54,9 +53,7 @@ import { TranslatableError } from '../../core/i18n/translatable-error';
 
 @Component({
   selector: 'app-hand-generation',
-  standalone: true,
   imports: [
-    CommonModule,
     FormsModule,
     GeneratedHandsViewComponent,
     MatTooltip,

@@ -3,7 +3,6 @@ import type { ConfidenceInterval95 } from '../models/single-dummy';
 
 @Pipe({
   name: 'confidenceInterval',
-  standalone: true,
 })
 export class ConfidenceIntervalPipe implements PipeTransform {
   transform(value: ConfidenceInterval95 | null | undefined, digits = 2): string {

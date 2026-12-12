@@ -48,7 +48,6 @@ type DealSource = 'PBN' | 'MANUAL_NS';
 
 @Component({
   selector: 'app-analyzer-page',
-  standalone: true,
   templateUrl: './analyzer.page.html',
   styleUrl: './analyzer.page.scss',
   imports: [MatTooltip, MatButton, MatCard, MatCardTitle, MatCardContent, MatProgressSpinner, MatFormField, MatLabel, MatSelect, MatOption, MatHint, MatInput, MatCardHeader, PercentValuePipe, ConfidenceIntervalPipe, DealDisplayComponent, MatRadioButton, MatCheckbox, HandConstraintEditorComponent, TranslocoPipe],

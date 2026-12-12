@@ -2,7 +2,6 @@ import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
   name: 'fixedNumber',
-  standalone: true,
 })
 export class FixedNumberPipe implements PipeTransform {
   transform(value: number | null | undefined, digits = 2): string {

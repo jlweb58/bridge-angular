@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, inject, input } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { I18nService } from '../../core/i18n/i18n.service';
@@ -8,8 +7,7 @@ import type { ContractDenomination, GeneratedHandPair } from '../models/hand-gen
 
 @Component({
   selector: 'app-generated-hands-view',
-  standalone: true,
-  imports: [CommonModule, TranslocoPipe],
+  imports: [TranslocoPipe],
   templateUrl: './generated-hands-view.html',
   styleUrl: './generated-hands-view.scss',
 })

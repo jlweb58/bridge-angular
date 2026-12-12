@@ -1,5 +1,6 @@
 import { type CardCode, type SuitChar } from '../../core/models/cards';
 import {Player} from '../../core/models/players';
+import {Vulnerability} from '../../core/models/vulnerability';
 
 export interface Range {
   min: number;
@@ -37,8 +38,6 @@ export interface HandConstraint {
 export type HandEvaluator = 'standard' | 'kaplan-rubens' | 'bergen';
 
 export type ContractDenomination = 'CLUBS' | 'DIAMONDS' | 'HEARTS' | 'SPADES' | 'NOTRUMP';
-
-export type Vulnerability = 'NONE' | 'NS' | 'EW' | 'BOTH';
 
 export interface ContractSuggestion {
   level: number;

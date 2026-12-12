@@ -25,7 +25,6 @@ import { PlayerHandParametersComponent } from '../player-hand-parameters/player-
  */
 @Component({
   selector: 'app-hand-constraint-editor',
-  standalone: true,
   imports: [PlayerHandParametersComponent],
   template: `
     <app-player-hand-parameters

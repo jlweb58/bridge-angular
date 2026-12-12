@@ -1,7 +1,8 @@
-import { GeneratedHandPair, Vulnerability } from '../../hand-generation/models/hand-generation-api.models';
+import { GeneratedHandPair } from '../../hand-generation/models/hand-generation-api.models';
 import { CardCode, DECK, ranksForSuit, SUIT_CHARS } from './cards';
 import { Player, PLAYER_PBN_CHAR} from './players';
 import { TranslatableError } from '../i18n/translatable-error';
+import { Vulnerability } from './vulnerability';
 
 const vulnerabilityMap: Record<Vulnerability, string> = {
   NONE: 'None',
