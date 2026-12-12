@@ -71,4 +71,20 @@ describe('DealDisplayComponent', () => {
     expect(event.defaultPrevented).toBe(false);
     expect(document.querySelector('.mat-mdc-menu-item')).toBeNull();
   });
+
+  it('highlights vulnerable seats', () => {
+    fixture.componentRef.setInput('deal', { ...deal, vulnerability: 'NS' });
+    fixture.detectChanges();
+
+    const northLabel = fixture.nativeElement.querySelector('.north .seat-label');
+    const southLabel = fixture.nativeElement.querySelector('.south .seat-label');
+
+    expect(northLabel.classList.contains('vulnerable')).toBe(true);
+    expect(southLabel.classList.contains('vulnerable')).toBe(true);
+
+    fixture.componentRef.setInput('deal', { ...deal, vulnerability: 'EW' });
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('.north .seat-label').classList.contains('vulnerable')).toBe(false);
+  });
 });

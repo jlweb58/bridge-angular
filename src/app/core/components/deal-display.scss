@@ -73,6 +73,11 @@
 
 .seat-label {
   font-weight: 700;
+
+  &.vulnerable {
+    color: #b91c1c;
+    text-decoration: underline;
+  }
 }
 
 .points-label {

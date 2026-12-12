@@ -60,6 +60,23 @@ export class DealDisplayComponent {
     return this.deal().hands[player]?.length === 13;
   }
 
+  protected isVulnerable(player: Player): boolean {
+    const vul = this.deal().vulnerability;
+    if (!vul || vul === 'NONE') {
+      return false;
+    }
+    if (vul === 'BOTH') {
+      return true;
+    }
+    if (vul === 'NS') {
+      return player === 'NORTH' || player === 'SOUTH';
+    }
+    if (vul === 'EW') {
+      return player === 'EAST' || player === 'WEST';
+    }
+    return false;
+  }
+
   protected handLabel(player: Player): string {
     return this.i18n.t('dealDisplay.handLabel', { seat: this.i18n.t(`players.${player}`) });
   }

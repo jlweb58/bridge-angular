@@ -115,7 +115,7 @@
 <ng-template #handContent let-player>
   @let lines = suitLines(player);
   <div class="seat">
-    <span class="seat-label">{{ 'players.' + player | transloco | uppercase }}</span>
+    <span class="seat-label" [class.vulnerable]="isVulnerable(player)">{{ 'players.' + player | transloco | uppercase }}</span>
     <span class="points-label">{{ handValueLabel(player) }}</span>
   </div>
   <div class="hand">
