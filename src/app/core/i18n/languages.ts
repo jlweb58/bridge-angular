@@ -5,8 +5,8 @@
  * `public/i18n/<code>.json`. Keys missing from that file fall back to English.
  */
 export const LANGUAGES = [
-  { code: 'en', label: 'English' },
-  { code: 'de', label: 'Deutsch' },
+  { code: 'en', label: 'English', flag: 'us' },
+  { code: 'de', label: 'Deutsch', flag: 'de' },
 ] as const;
 
 export type LanguageCode = (typeof LANGUAGES)[number]['code'];

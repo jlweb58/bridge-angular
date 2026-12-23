@@ -12,6 +12,9 @@
   top: 0;
   z-index: 10;
 
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 4px;
   margin: 0 -16px 14px;
   padding: 6px 8px;
 
@@ -23,28 +26,43 @@
 .brand {
   font-weight: 800;
   font-size: 20px;
-  color: #ecd25f !important;
+  color: #f5df7a !important;
   letter-spacing: 0.2px;
 }
 
 .spacer {
+  display: none;
   flex: 1 1 auto;
 }
 
 .desktop-menu {
   display: flex;
+  flex: 1 1 auto;
   align-items: center;
+  min-width: 0;
   gap: 4px;
-  flex-wrap: wrap;
+  white-space: nowrap;
 }
 
 .menu-link {
-  color: #ecd25f !important;
+  color: #f5df7a !important;
+  white-space: nowrap;
+}
+
+.more-menu-trigger {
+  margin-left: auto;
+}
+
+.menu-link.active-link,
+.menu-group a.active-link {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .mobile-menu-trigger {
   display: none;
-  color: #ecd25f !important;
+  color: #f5df7a !important;
   min-width: 40px;
   padding: 0 8px;
 }
@@ -94,12 +112,12 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #336e34;
+  color: #173619;
   background-color: #ecc20c;
   opacity: 0.85;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 860px) {
   .page {
     margin: 0 auto;
     padding: 0;
@@ -116,6 +134,10 @@
 
   .desktop-menu {
     display: none;
+  }
+
+  .spacer {
+    display: block;
   }
 
   .mobile-menu-trigger {

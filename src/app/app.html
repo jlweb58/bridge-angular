@@ -10,32 +10,58 @@
 
     <span class="brand">{{ 'app.brand' | transloco }}</span>
 
-    <span class="spacer"></span>
-
     <nav class="desktop-menu" [attr.aria-label]="'app.mainMenu' | transloco">
-      <a class="menu-link" mat-button routerLink="/" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">{{ 'nav.analyzer' | transloco }}</a>
-      <a class="menu-link" mat-button routerLink="/hand-generation" routerLinkActive="active-link">{{ 'nav.handGeneration' | transloco }}</a>
-      <a class="menu-link" mat-button routerLink="/leads" routerLinkActive="active-link">{{ 'nav.openingLead' | transloco }}</a>
-      <a class="menu-link" mat-button routerLink="/contact" routerLinkActive="active-link">{{ 'nav.contact' | transloco }}</a>
-      <a class="menu-link" mat-button routerLink="/privacy" routerLinkActive="active-link">{{ 'nav.privacy' | transloco }}</a>
-      <a class="menu-link" mat-button routerLink="/links" routerLinkActive="active-link">{{ 'nav.links' | transloco }}</a>
-      <a class="menu-link" mat-button routerLink="/faq" routerLinkActive="active-link">{{ 'nav.faq' | transloco }}</a>
-      <a class="menu-link" mat-button routerLink="/about" routerLinkActive="active-link">{{ 'nav.about' | transloco }}</a>
+      <a class="menu-link" mat-button routerLink="/" routerLinkActive="active-link" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: true }">{{ 'nav.analyzer' | transloco }}</a>
+      <a class="menu-link" mat-button routerLink="/hand-generation" routerLinkActive="active-link" ariaCurrentWhenActive="page">{{ 'nav.handGeneration' | transloco }}</a>
+      <a class="menu-link" mat-button routerLink="/leads" routerLinkActive="active-link" ariaCurrentWhenActive="page">{{ 'nav.openingLead' | transloco }}</a>
+      <button
+        mat-button
+        class="menu-link more-menu-trigger"
+        type="button"
+        [matMenuTriggerFor]="moreMenu"
+        [attr.aria-label]="'nav.groupMore' | transloco"
+        aria-haspopup="menu"
+      >
+        {{ 'nav.groupMore' | transloco }}
+        <mat-icon aria-hidden="true">expand_more</mat-icon>
+      </button>
     </nav>
 
+    <span class="spacer"></span>
     <app-language-switcher />
   </mat-toolbar>
+
+  <mat-menu #moreMenu="matMenu">
+    <div class="menu-group">
+      <div class="menu-group-title">{{ 'nav.groupMore' | transloco }}</div>
+      <a mat-menu-item routerLink="/faq" routerLinkActive="active-link" ariaCurrentWhenActive="page">
+        {{ 'nav.faq' | transloco }}
+      </a>
+      <a mat-menu-item routerLink="/about" routerLinkActive="active-link" ariaCurrentWhenActive="page">
+        {{ 'nav.about' | transloco }}
+      </a>
+      <a mat-menu-item routerLink="/links" routerLinkActive="active-link" ariaCurrentWhenActive="page">
+        {{ 'nav.links' | transloco }}
+      </a>
+      <a mat-menu-item routerLink="/privacy" routerLinkActive="active-link" ariaCurrentWhenActive="page">
+        {{ 'nav.privacy' | transloco }}
+      </a>
+      <a mat-menu-item routerLink="/contact" routerLinkActive="active-link" ariaCurrentWhenActive="page">
+        {{ 'nav.contact' | transloco }}
+      </a>
+    </div>
+  </mat-menu>
 
   <mat-menu #mobileMenu="matMenu">
     <div class="menu-group">
       <div class="menu-group-title">{{ 'nav.groupTools' | transloco }}</div>
-      <a mat-menu-item routerLink="/" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">
+      <a mat-menu-item routerLink="/" routerLinkActive="active-link" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: true }">
         {{ 'nav.analyzer' | transloco }}
       </a>
-      <a mat-menu-item routerLink="/hand-generation" routerLinkActive="active-link">
+      <a mat-menu-item routerLink="/hand-generation" routerLinkActive="active-link" ariaCurrentWhenActive="page">
         {{ 'nav.handGeneration' | transloco }}
       </a>
-      <a mat-menu-item routerLink="/leads" routerLinkActive="active-link">
+      <a mat-menu-item routerLink="/leads" routerLinkActive="active-link" ariaCurrentWhenActive="page">
         {{ 'nav.openingLead' | transloco }}
       </a>
     </div>
@@ -44,19 +70,19 @@
 
     <div class="menu-group">
       <div class="menu-group-title">{{ 'nav.groupMore' | transloco }}</div>
-      <a mat-menu-item routerLink="/faq" routerLinkActive="active-link">
+      <a mat-menu-item routerLink="/faq" routerLinkActive="active-link" ariaCurrentWhenActive="page">
         {{ 'nav.faq' | transloco }}
       </a>
-      <a mat-menu-item routerLink="/about" routerLinkActive="active-link">
+      <a mat-menu-item routerLink="/about" routerLinkActive="active-link" ariaCurrentWhenActive="page">
         {{ 'nav.about' | transloco }}
       </a>
-      <a mat-menu-item routerLink="/links" routerLinkActive="active-link">
+      <a mat-menu-item routerLink="/links" routerLinkActive="active-link" ariaCurrentWhenActive="page">
         {{ 'nav.links' | transloco }}
       </a>
-      <a mat-menu-item routerLink="/privacy" routerLinkActive="active-link">
+      <a mat-menu-item routerLink="/privacy" routerLinkActive="active-link" ariaCurrentWhenActive="page">
         {{ 'nav.privacy' | transloco }}
       </a>
-      <a mat-menu-item routerLink="/contact" routerLinkActive="active-link">
+      <a mat-menu-item routerLink="/contact" routerLinkActive="active-link" ariaCurrentWhenActive="page">
         {{ 'nav.contact' | transloco }}
       </a>
     </div>
@@ -64,7 +90,9 @@
 
   <mat-card class="content-card">
     <mat-card-content>
-      <router-outlet />
+      <main>
+        <router-outlet />
+      </main>
 
       <footer class="footer" role="contentinfo">
         <div class="footer-inner">
