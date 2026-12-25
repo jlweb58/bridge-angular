@@ -1,4 +1,4 @@
-import { Component, input, output, signal } from '@angular/core';
+import { Component, input, output, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatTooltip } from '@angular/material/tooltip';
 import { TranslocoPipe } from '@jsverse/transloco';
@@ -25,6 +25,7 @@ import {Player} from '../../../core/models/players';
   selector: 'app-player-hand-parameters',
   imports: [FormsModule, MatTooltip, AdvancedQueryBuilderComponent, TranslocoPipe],
   templateUrl: './player-hand-parameters.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './player-hand-parameters.scss',
 })
 export class PlayerHandParametersComponent {

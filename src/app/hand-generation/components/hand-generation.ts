@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatTooltip } from '@angular/material/tooltip';
 import { TranslocoPipe } from '@jsverse/transloco';
@@ -61,6 +61,7 @@ import { TranslatableError } from '../../core/i18n/translatable-error';
     TranslocoPipe,
   ],
   templateUrl: './hand-generation.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './hand-generation.scss',
 })
 export class HandGeneration {

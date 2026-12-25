@@ -1,4 +1,4 @@
-import { Component, input, model } from '@angular/core';
+import { Component, input, model, ChangeDetectionStrategy } from '@angular/core';
 
 import { SUIT_CHARS, type SuitChar } from '../../../core/models/cards';
 import { type Player } from '../../../core/models/players';
@@ -26,6 +26,7 @@ import { PlayerHandParametersComponent } from '../player-hand-parameters/player-
 @Component({
   selector: 'app-hand-constraint-editor',
   imports: [PlayerHandParametersComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <app-player-hand-parameters
       [player]="player()"

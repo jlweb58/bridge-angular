@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { I18nService } from '../i18n/i18n.service';
 import { MatButton } from '@angular/material/button';
@@ -21,6 +21,7 @@ type PickerSeat = 'NORTH' | 'SOUTH';
   selector: 'app-hand-picker-dialog',
   templateUrl: './hand-picker-dialog.html',
   styleUrl: './hand-picker-dialog.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MatDialogTitle,
     MatDialogContent,

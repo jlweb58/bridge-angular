@@ -1,5 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, input, output } from '@angular/core';
+import { Component, input, output, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslocoPipe } from '@jsverse/transloco';
 
@@ -18,6 +18,7 @@ import {
   selector: 'app-advanced-query-builder',
   imports: [NgTemplateOutlet, FormsModule, TranslocoPipe],
   templateUrl: './advanced-query-builder.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './advanced-query-builder.scss',
 })
 export class AdvancedQueryBuilderComponent {

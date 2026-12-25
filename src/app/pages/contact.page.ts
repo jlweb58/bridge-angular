@@ -1,9 +1,10 @@
-import {Component, computed} from '@angular/core';
+import {Component, computed, ChangeDetectionStrategy} from '@angular/core';
 import {TranslocoPipe} from '@jsverse/transloco';
 
 @Component({
   selector: 'app-contact-page',
   imports: [TranslocoPipe],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './contact.page.html',
 })
 export class ContactPage {

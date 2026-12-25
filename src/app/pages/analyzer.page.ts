@@ -1,4 +1,4 @@
-import {Component, computed, DOCUMENT, inject, signal} from '@angular/core';
+import {Component, computed, DOCUMENT, inject, signal, ChangeDetectionStrategy} from '@angular/core';
 import {MatTooltip} from '@angular/material/tooltip';
 import {Router} from '@angular/router';
 import {LeadSimulatorHandoff} from '../opening-lead/services/lead-simulator-handoff.service';
@@ -50,6 +50,7 @@ type DealSource = 'PBN' | 'MANUAL_NS';
   selector: 'app-analyzer-page',
   templateUrl: './analyzer.page.html',
   styleUrl: './analyzer.page.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [MatTooltip, MatButton, MatCard, MatCardTitle, MatCardContent, MatProgressSpinner, MatFormField, MatLabel, MatSelect, MatOption, MatHint, MatInput, MatCardHeader, PercentValuePipe, ConfidenceIntervalPipe, DealDisplayComponent, MatRadioButton, MatCheckbox, HandConstraintEditorComponent, TranslocoPipe],
 })
 export class AnalyzerPage {
